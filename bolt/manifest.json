@@ -6,6 +6,7 @@
   "description": "A Thunderbird-like look and arrangement: tabs, cards or a table, the buttons in the message, compact sizes and Thunderbird's keys, in light and dark. Not affiliated with Mozilla.",
   "type": "theme",
   "variants": ["light", "dark"],
+  "license": "AGPL-3.0",
   "minAppVersion": "1.0.0",
   "screenshots": ["media/screenshots/1-mail.webp", "media/screenshots/2-mail-dark.webp"],
 
