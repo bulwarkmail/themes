@@ -49,6 +49,14 @@ my-theme/
 | `preview`       | No       | Relative path to preview image in the ZIP                                                                              |
 | `minAppVersion` | No       | Minimum Bulwark Mail version required                                                                                  |
 
+### Arranging the window
+
+With Bulwark 1.26 or newer a manifest can have a `layout` block: tabs, the bars,
+cards or a table, the density, the keys and more. It lies over the user's own
+settings and never changes them. [bolt](bolt) uses it, and the
+[theme docs](https://bulwarkmail.org/docs/customization/themes) list every
+value. Older versions leave it out.
+
 ## theme.css
 
 Themes work by overriding CSS custom properties. Define colors for `:root` (light mode) and `.dark` (dark mode).

@@ -1,300 +1,724 @@
 /*
- * Bolt skin for Bulwark Mail
+ * Bolt for Bulwark Mail: the sizes, lines and colours of the Thunderbird 162 desktop
+ * program, on the layout the `layout` block in manifest.json turns on.
  *
- * Component-level overrides (Theme API v2 `skin.css`) that reshape the
- * webmail UI to match Mozilla Thunderbird Desktop's actual look — compact
- * rows, flat 3px-radius toolbar buttons, system fonts, tight folder tree,
- * tabular email list, no avatars in the message list, and Thunderbird's
- * subtle 1px pane separators.
- *
- * Targets stable hooks only:
- *   - `body[data-theme-skin="bolt"]` — set by the theme loader
- *   - `[data-tour="..."]` — stable component anchors
- *   - `[role="..."]` — semantic roles
- *   - Tailwind utility classes that compile straight through
+ * Every rule hangs on a `data-` hook of the webmail or on a role, never on a utility
+ * class. The webmail lists them in lib/theme-hooks.json, and a test there fails when one goes.
+ * Sizes are in rem of the user's text size: 1rem is 16px, Thunderbird's text 13.33px.
  */
 
-/* ─── 1. Base typography & font sizing ────────────────────────────── */
+/* ── Sizes and colours, by density (compact, regular, comfortable) and mode ── */
 
 body[data-theme-skin="bolt"] {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-base);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bolt-radius: 6px;
+  --bolt-text: 0.83333rem;
+  --bolt-small: 0.79167rem;
+  --bolt-badge: 0.70833rem;
+  --bolt-bar: 46px;
+  --bolt-rail: 45px;
+  --bolt-rail-pad: 7px;
+  --bolt-rail-gap: 15px;
+  --bolt-rail-icon: 20px;
+  --bolt-folder-row: 28px;
+  --bolt-list-header: 38px;
+  --bolt-gap: 6px;
+  --bolt-card: 71px;
+  --bolt-card-gap: 4px;
+  --bolt-head: 30px;
+  --bolt-tab: 33px;
+  --bolt-header-button: 24px;
+  --bolt-avatar: 26px;
+  --bolt-menu-pad: 4px;
+  --bolt-list-button: 30px;
+  --bolt-card-pad: 3px;
+  --bolt-card-end: 3px;
+  --bolt-line-height: 18px;
+  --list-table-row: 26px;
+  --list-card-row: 75px;
+  --list-icon-column: 24px;
+
+  --bolt-chrome: #f6f5f4;
+  --bolt-chrome-text: #2e3436;
+  --bolt-chrome-line: #d9d9de;
+  --bolt-tabs: #dddcdb;
+  --bolt-line: #d9d9de;
+  --bolt-line-strong: #a1a1aa;
+  --bolt-pane: #fafafa;
+  --bolt-strip: #f7f7f8;
+  --bolt-deep: #efeff1;
+  --bolt-surface: #fcfcfd;
+  --bolt-hover: rgba(24, 24, 27, 0.1);
+  --bolt-button-line: rgba(24, 24, 27, 0.3);
+  --bolt-row-text: #18181b;
+  --bolt-badge-bg: #71717a;
+  --bolt-badge-text: #ffffff;
+  --bolt-unread-fill: #4ade80;
+  --bolt-unread-line: #16a34a;
+  --bolt-selected: color-mix(in srgb, var(--color-primary) 15%, var(--bolt-surface));
+
+  font-size: var(--bolt-text);
+  color: var(--color-foreground);
 }
 
-body[data-theme-skin="bolt"] .text-sm {
-  font-size: 13px;
-  line-height: 1.4;
+html[data-density="compact"] body[data-theme-skin="bolt"],
+html[data-density="extra-compact"] body[data-theme-skin="bolt"] {
+  --bolt-bar: 38px;
+  --bolt-rail: 37px;
+  --bolt-rail-pad: 6px;
+  --bolt-rail-gap: 9px;
+  --bolt-rail-icon: 16px;
+  --bolt-folder-row: 20px;
+  --bolt-list-header: 32px;
+  --bolt-gap: 3px;
+  --bolt-card: 63px;
+  --bolt-head: 27px;
+  --bolt-tab: 30px;
+  --bolt-menu-pad: 3px;
+  --bolt-list-button: 25px;
+  --bolt-card-pad: 0;
+  --bolt-card-end: 1px;
+  --bolt-card-gap: 2px;
+  --bolt-line-height: 17px;
+  --bolt-avatar: 20px;
+  --list-icon-column: 18px;
+  --list-table-row: 19px;
+  --list-card-row: 65px;
 }
 
-body[data-theme-skin="bolt"] .text-xs {
-  font-size: 11px;
-  line-height: 1.35;
+html[data-density="comfortable"] body[data-theme-skin="bolt"] {
+  --bolt-bar: 52px;
+  --bolt-rail: 55px;
+  --bolt-rail-pad: 9px;
+  --bolt-rail-gap: 18px;
+  --bolt-rail-icon: 24px;
+  --bolt-folder-row: 34px;
+  --bolt-list-header: 44px;
+  --bolt-gap: 9px;
+  --bolt-card: 85px;
+  --bolt-head: 40px;
+  --bolt-tab: 39px;
+  --bolt-header-button: 30px;
+  --bolt-avatar: 32px;
+  --bolt-menu-pad: 9px;
+  --bolt-list-button: 34px;
+  --bolt-card-pad: 7px;
+  --bolt-card-end: 9px;
+  --list-icon-column: 33px;
+  --list-table-row: 32px;
+  --list-card-row: 89px;
 }
 
-/* ─── 2. Pane dividers — Thunderbird uses crisp 1px lines ─────────── */
-
-body[data-theme-skin="bolt"] [data-tour="sidebar"],
-body[data-theme-skin="bolt"] [data-tour="email-list"],
-body[data-theme-skin="bolt"] [data-tour="email-viewer"] {
-  border-right: 1px solid var(--color-border);
+html.dark body[data-theme-skin="bolt"] {
+  --bolt-selected: #284454;
+  --bolt-chrome: #2e2e32;
+  --bolt-chrome-text: #ffffff;
+  --bolt-chrome-line: #4c4d58;
+  --bolt-tabs: #4d4d51;
+  --bolt-line: #52525b;
+  --bolt-line-strong: #71717a;
+  --bolt-pane: #27272a;
+  --bolt-strip: #111113;
+  --bolt-row-text: #f4f4f5;
+  --bolt-deep: #232326;
+  --bolt-surface: #18181b;
+  --bolt-hover: rgba(247, 247, 248, 0.1);
+  --bolt-button-line: rgba(247, 247, 248, 0.3);
 }
 
-body[data-theme-skin="bolt"] [data-tour="email-viewer"] {
-  border-right: none;
+/* ── The bar above the list ── */
+
+body[data-theme-skin="bolt"] [data-list-header] {
+  height: calc(var(--bolt-list-header) + 1px);
+  padding-inline: var(--bolt-gap);
+  gap: 3px;
+  background-color: var(--bolt-surface);
+  border-bottom-color: var(--bolt-line);
 }
-
-/* ─── 3. Navigation rail = Thunderbird's "Spaces" toolbar ─────────── */
-
-body[data-theme-skin="bolt"] [role="navigation"] {
-  background-color: var(--color-sidebar);
-  border-right: 1px solid var(--color-sidebar-border);
-}
-
-body[data-theme-skin="bolt"] [data-tour^="nav-"] {
-  border-radius: var(--radius-md);
-  margin: 1px 0;
-  transition: background-color 0.08s linear;
-}
-
-body[data-theme-skin="bolt"] [data-tour^="nav-"]:hover {
-  background-color: var(--color-accent);
-}
-
-body[data-theme-skin="bolt"] [data-tour^="nav-"][aria-current="page"] {
-  background-color: var(--color-accent);
-  color: var(--color-accent-foreground);
-  box-shadow: inset 2px 0 0 var(--color-primary);
-}
-
-/* ─── 4. Folder tree (sidebar) — Thunderbird tight indented tree ──── */
-
-body[data-theme-skin="bolt"] [data-tour="sidebar"] {
-  background-color: var(--color-sidebar);
-  font-size: 13px;
-  padding-block: 2px;
-}
-
-body[data-theme-skin="bolt"] [data-tour="sidebar"] button,
-body[data-theme-skin="bolt"] [data-tour="sidebar"] a {
-  border-radius: var(--radius-sm);
-  min-height: var(--density-row-height);
-  padding-block: 0;
-  font-weight: 400;
-}
-
-body[data-theme-skin="bolt"] [data-tour="sidebar"] .font-bold,
-body[data-theme-skin="bolt"] [data-tour="sidebar"] .font-semibold {
+body[data-theme-skin="bolt"] [data-list-header-name] {
+  font-size: 1rem;
   font-weight: 600;
+  line-height: 19px;
+}
+body[data-theme-skin="bolt"] [data-list-header-count] {
+  padding-inline-start: 6px;
+  font-size: var(--bolt-text);
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] :is([data-quick-filter-button], [data-quick-filter], [data-list-header] button) {
+  height: var(--bolt-list-button);
+  border: 1px solid transparent;
+  border-radius: var(--bolt-radius);
+  padding-inline: 12px;
+  font-size: var(--bolt-text);
+  color: var(--color-foreground);
+  background-color: transparent;
+}
+body[data-theme-skin="bolt"] [data-list-header] [data-list-header-options] {
+  width: var(--bolt-list-button);
+  padding: 0;
+}
+body[data-theme-skin="bolt"] :is([data-quick-filter-button], [data-quick-filter], [data-list-header] button):hover {
+  background-color: var(--bolt-hover);
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] :is([data-quick-filter-button], [data-quick-filter])[aria-pressed="true"] {
+  background-color: #e4e4e7;
+  border-color: var(--bolt-line-strong);
+}
+html.dark body[data-theme-skin="bolt"] :is([data-quick-filter-button], [data-quick-filter])[aria-pressed="true"] {
+  background-color: #3f3f46;
 }
 
-/* ─── 5. Email list — Thunderbird's compact row table ─────────────── */
+/* ── Quick filter ── */
+
+body[data-theme-skin="bolt"] [data-quick-filter-bar] {
+  padding: 3px;
+  background-color: var(--bolt-deep);
+  border-bottom-color: var(--bolt-line);
+}
+body[data-theme-skin="bolt"] [data-quick-filter-bar] > div {
+  gap: 0;
+}
+body[data-theme-skin="bolt"] [data-quick-filter-bar] [data-quick-filter] {
+  margin: var(--bolt-card-pad) 3px;
+  padding-inline: 7px;
+}
+body[data-theme-skin="bolt"] [data-quick-filter="pin"] {
+  width: 36px;
+}
+body[data-theme-skin="bolt"] [data-quick-filter-text] {
+  height: var(--bolt-list-button);
+  margin: var(--bolt-card-pad) 3px;
+  border: 1px solid var(--bolt-line-strong);
+  border-radius: var(--bolt-radius);
+  background-color: var(--color-background);
+  font-size: var(--bolt-text);
+}
+
+/* ── Cards ── */
 
 body[data-theme-skin="bolt"] [data-tour="email-list"] {
   background-color: var(--color-background);
-  font-size: 13px;
 }
-
-/* Tighten every list row to Thunderbird's ~28px compact height. */
-body[data-theme-skin="bolt"] [data-tour="email-list"] [style*="--list-item-height"],
-body[data-theme-skin="bolt"] [data-tour="email-list"] [style*="list-item-height"] {
-  --list-item-height: var(--density-row-height) !important;
-}
-
-body[data-theme-skin="bolt"] [data-tour="email-list"] > * > * {
-  border-bottom: 1px solid var(--color-border);
-}
-
-/* Hide the avatar circles in the message list — Thunderbird's classic
-   table view has no avatars by default. The viewer keeps them. */
-body[data-theme-skin="bolt"] [data-tour="email-list"] [data-testid="avatar"] {
-  display: none !important;
-}
-
-/* Selected row uses the strong Thunderbird selection blue. */
-body[data-theme-skin="bolt"] [data-tour="email-list"] .bg-selection,
-body[data-theme-skin="bolt"] [data-tour="email-list"] .bg-selection\/60 {
-  background-color: var(--color-primary) !important;
-  color: var(--color-primary-foreground) !important;
-}
-
-body[data-theme-skin="bolt"] [data-tour="email-list"] .bg-selection *,
-body[data-theme-skin="bolt"] [data-tour="email-list"] .bg-selection\/60 * {
-  color: var(--color-primary-foreground) !important;
-}
-
-/* Unread rows in Thunderbird are bold but not background-tinted. */
-body[data-theme-skin="bolt"] [data-tour="email-list"] .bg-warning\/10 {
-  background-color: transparent !important;
-}
-
-/* ─── 6. Email viewer — Thunderbird message header style ──────────── */
-
-body[data-theme-skin="bolt"] [data-tour="email-viewer"] {
-  background-color: var(--color-background);
-}
-
-body[data-theme-skin="bolt"] [data-tour="email-viewer"] header,
-body[data-theme-skin="bolt"] [data-tour="email-viewer"] [class*="bg-card"] {
-  background-color: var(--color-card);
-  border-bottom: 1px solid var(--color-border);
-}
-
-/* ─── 7. Toolbar — Thunderbird flat squared button strip ──────────── */
-
-body[data-theme-skin="bolt"] [role="toolbar"] {
-  background-color: var(--color-secondary);
-  border-bottom: 1px solid var(--color-border);
-  padding: 4px 6px;
-  gap: 2px;
-}
-
-body[data-theme-skin="bolt"] [role="toolbar"] button {
-  border-radius: var(--radius-md);
-  height: var(--density-control-height);
-  padding-inline: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  background-color: transparent;
-  border: 1px solid transparent;
+body[data-theme-skin="bolt"] [data-tour="email-list"] :is([role="row"], [role="presentation"]):has(> [data-card]),
+body[data-theme-skin="bolt"] [data-tour="email-list"] [role="presentation"]:has(> [role="row"] > [data-card]) {
+  background: none;
+  border: 0;
   box-shadow: none;
-  transition: background-color 0.08s linear, border-color 0.08s linear;
 }
-
-body[data-theme-skin="bolt"] [role="toolbar"] button:hover {
-  background-color: var(--color-muted);
-  border-color: var(--color-border);
+body[data-theme-skin="bolt"] [data-card] {
+  min-height: var(--bolt-card);
+  height: var(--bolt-card);
+  margin: calc(var(--bolt-card-gap) / 2) 3px;
+  padding: var(--bolt-card-pad) 11px var(--bolt-card-end) 20px;
+  gap: 0;
+  justify-content: space-between;
+  border: 1px solid var(--bolt-line);
+  border-radius: var(--bolt-radius);
+  background-color: var(--bolt-surface);
+  font-size: var(--bolt-text);
+  color: var(--color-foreground);
 }
-
-body[data-theme-skin="bolt"] [role="toolbar"] button:active {
-  background-color: var(--color-accent);
+[dir="rtl"] body[data-theme-skin="bolt"] [data-card] {
+  padding: var(--bolt-card-pad) 20px var(--bolt-card-end) 11px;
+}
+body[data-theme-skin="bolt"] [data-card="2"] {
+  --bolt-card: 53px;
+}
+html[data-density="compact"] body[data-theme-skin="bolt"] [data-card="2"] {
+  --bolt-card: 45px;
+}
+html[data-density="comfortable"] body[data-theme-skin="bolt"] [data-card="2"] {
+  --bolt-card: 64px;
+}
+body[data-theme-skin="bolt"] [role="row"]:hover > [data-card] {
+  border-color: var(--bolt-line-strong);
+}
+body[data-theme-skin="bolt"] [data-unread="true"] > [data-card] {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px -1px rgba(0, 0, 0, 0.25);
+}
+html.dark body[data-theme-skin="bolt"] [data-unread="true"] > [data-card] {
+  background-color: #3f3f46;
+}
+body[data-theme-skin="bolt"] :is([aria-current="true"], [data-checked]) > [data-card] {
+  background-color: var(--bolt-selected);
   border-color: var(--color-primary);
 }
-
-/* ─── 8. Generic buttons — Thunderbird's 3px-radius style ─────────── */
-
-body[data-theme-skin="bolt"] button.rounded-md,
-body[data-theme-skin="bolt"] a.rounded-md {
-  border-radius: var(--radius-md);
-}
-
-body[data-theme-skin="bolt"] button.shadow-sm,
-body[data-theme-skin="bolt"] button.shadow {
-  box-shadow: none;
-}
-
-/* Compose button — Thunderbird's "Write" toolbar primary action. */
-body[data-theme-skin="bolt"] [data-tour="compose-button"] {
-  border-radius: var(--radius-md);
-  background-color: var(--color-primary);
-  color: var(--color-primary-foreground);
-  box-shadow: none;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 85%, black);
-  height: var(--density-control-height);
+body[data-theme-skin="bolt"] [data-card-name] {
+  font-size: var(--bolt-small);
   font-weight: 600;
-  font-size: 12px;
+  line-height: 19px;
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] [data-card-date] {
+  font-size: var(--bolt-small);
+  line-height: 19px;
+  color: var(--color-foreground);
+  opacity: 0.85;
+}
+body[data-theme-skin="bolt"] [data-card-subject] {
+  font-size: var(--bolt-text);
+  font-weight: 400;
+  line-height: 17px;
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] [data-unread="true"] > [data-card] :is([data-card-name], [data-card-subject]) {
+  font-weight: 700;
+}
+body[data-theme-skin="bolt"] [data-card-line="info"] {
+  min-height: 16px;
+}
+body[data-theme-skin="bolt"] [data-card-replies] {
+  padding: 1px 3px;
+  border: 1px solid transparent;
+  border-radius: var(--bolt-radius);
+  font-size: 0.75rem;
+  line-height: 18px;
+  opacity: 0.7;
+  color: var(--bolt-row-text);
+}
+body[data-theme-skin="bolt"] [data-card-unread] {
+  inset-inline-start: 6px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--bolt-unread-fill);
+  border: 1px solid var(--bolt-unread-line);
+}
+body[data-theme-skin="bolt"] [data-thread-line] {
+  border-color: var(--bolt-line-strong);
 }
 
-body[data-theme-skin="bolt"] [data-tour="compose-button"]:hover {
-  background-color: color-mix(in srgb, var(--color-primary) 85%, black);
+/* ── The star ── */
+
+body[data-theme-skin="bolt"] [data-mark="star"] svg {
+  width: 16px;
+  height: 16px;
 }
 
-/* ─── 9. Search input — Thunderbird's quick-filter bar ────────────── */
+/* ── Table ── */
 
-body[data-theme-skin="bolt"] [data-tour="search-input"],
-body[data-theme-skin="bolt"] [data-search-input] {
-  border-radius: var(--radius-md);
-  height: var(--density-control-height);
+body[data-theme-skin="bolt"] [data-table-header] {
+  height: var(--bolt-head);
+  font-size: var(--bolt-text);
+  font-weight: 400;
+  color: var(--color-foreground);
+  background-color: var(--bolt-strip);
+  border-bottom-color: var(--bolt-line);
+}
+body[data-theme-skin="bolt"] [data-table-header] > div:first-child {
+  height: 100%;
+  padding-inline: 0;
+}
+body[data-theme-skin="bolt"] [data-table-row] {
+  padding-inline: 0;
+  font-size: var(--bolt-text);
+  font-weight: 400;
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] [data-unread="true"] > [data-table-row] {
+  font-weight: 700;
+}
+body[data-theme-skin="bolt"] [data-tour="email-list"] :is([role="row"], [role="presentation"]):has([data-table-row]) {
+  border: 0;
+}
+body[data-theme-skin="bolt"] [data-tour="email-list"] [role="row"]:has(> [data-table-row]) {
+  background-color: transparent;
+}
+body[data-theme-skin="bolt"] [data-tour="email-list"] [role="row"]:hover:has(> [data-table-row]) {
+  background-color: var(--bolt-hover);
+}
+body[data-theme-skin="bolt"] [data-tour="email-list"] :is([aria-current="true"], [data-checked]):has(> [data-table-row]) {
+  background-color: var(--color-primary);
+}
+body[data-theme-skin="bolt"] :is([aria-current="true"], [data-checked]) > [data-table-row],
+body[data-theme-skin="bolt"] :is([aria-current="true"], [data-checked]) > [data-table-row] :is([data-mark], [data-cell], svg) {
+  color: var(--color-primary-foreground);
+}
+body[data-theme-skin="bolt"] [data-cell="unread"] [data-mark="unread"] svg {
+  display: none;
+}
+body[data-theme-skin="bolt"] [data-cell="unread"] [data-mark="unread"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--bolt-line-strong);
+  border-radius: 50%;
+}
+body[data-theme-skin="bolt"] [data-cell="unread"] [data-mark="unread"][data-on]::before {
+  width: 8px;
+  height: 8px;
+  background-color: var(--bolt-unread-fill);
+  border-color: var(--bolt-unread-line);
+}
+
+/* ── The bar above the tabs, with the search and the app menu ── */
+
+body[data-theme-skin="bolt"] [data-top-bar] {
+  height: var(--bolt-bar);
+  min-height: var(--bolt-bar);
+  background-color: var(--bolt-chrome);
+  border: 0;
+  color: var(--bolt-chrome-text);
+}
+body[data-theme-skin="bolt"] [data-top-bar-search] {
+  flex-basis: 666px;
+  height: 28px;
+  border: 1px solid var(--bolt-line-strong);
+  border-radius: var(--bolt-radius);
   background-color: var(--color-background);
-  border: 1px solid var(--color-border);
-  padding-inline-start: 28px;
-  font-size: 12px;
-  box-shadow: none;
+  font-size: var(--bolt-text);
+}
+body[data-theme-skin="bolt"] [data-app-menu-button] {
+  width: 35px;
+  height: 30px;
+  border-radius: var(--bolt-radius);
+  color: var(--bolt-chrome-text);
+}
+html[data-density="compact"] body[data-theme-skin="bolt"] [data-app-menu-button] {
+  height: 24px;
 }
 
-body[data-theme-skin="bolt"] [data-tour="search-input"]:focus,
-body[data-theme-skin="bolt"] [data-search-input]:focus {
-  border-color: var(--color-primary);
-  outline: 1px solid var(--color-primary);
-  outline-offset: -2px;
+/* ── The rail of the apps ── */
+
+body[data-theme-skin="bolt"] [data-pro-rail] {
+  width: var(--bolt-rail);
+  background-color: var(--bolt-strip);
+  border-inline-end: 1px solid var(--bolt-chrome-line) !important;
 }
-
-/* ─── 10. Composer — Thunderbird "Write" window styling ───────────── */
-
-body[data-theme-skin="bolt"] [data-tour="composer"] {
-  background-color: var(--color-background);
+body[data-theme-skin="bolt"] [data-pro-rail] nav,
+body[data-theme-skin="bolt"] [data-pro-rail] [data-rail-list] {
+  gap: var(--bolt-rail-gap);
 }
-
-body[data-theme-skin="bolt"] [data-tour="composer"] input,
-body[data-theme-skin="bolt"] [data-tour="composer"] textarea {
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-background);
-  font-size: 13px;
+body[data-theme-skin="bolt"] [data-pro-rail] [data-rail-list] {
+  padding: var(--bolt-rail-pad);
 }
-
-/* ─── 11. Tabs / context menus / popovers — small radius + crisp ──── */
-
-body[data-theme-skin="bolt"] [role="menu"],
-body[data-theme-skin="bolt"] [role="menubar"] {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-popover);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-  font-size: 12px;
+body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rail-entry="separator"]), [data-rail-fixed], [data-rail-button]) {
+  width: calc(var(--bolt-rail-icon) + 10px);
+  height: calc(var(--bolt-rail-icon) + 10px);
+  min-height: 0;
+  margin: 0;
+  border-radius: var(--bolt-radius);
+  color: var(--color-foreground);
 }
-
-body[data-theme-skin="bolt"] [role="menuitem"] {
-  border-radius: var(--radius-sm);
-  padding: 4px 8px;
-  min-height: var(--density-row-height);
+html[data-density="compact"] body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rail-entry="separator"]), [data-rail-fixed], [data-rail-button]) {
+  width: 24px;
+  height: 24px;
 }
-
-body[data-theme-skin="bolt"] [role="menuitem"]:hover {
+html[data-density="comfortable"] body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rail-entry="separator"]), [data-rail-fixed], [data-rail-button]) {
+  width: 36px;
+  height: 36px;
+}
+body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rail-entry="separator"]), [data-rail-fixed], [data-rail-button]) > svg {
+  width: var(--bolt-rail-icon);
+  height: var(--bolt-rail-icon);
+  color: inherit;
+}
+body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rail-entry="separator"]), [data-rail-fixed], [data-rail-button]):hover:not([aria-current="page"]) {
+  background-color: var(--bolt-hover);
+}
+body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry], [data-rail-button])[aria-current="page"] {
   background-color: var(--color-primary);
   color: var(--color-primary-foreground);
 }
-
-/* ─── 12. Storage quota / status bar — Thunderbird footer feel ────── */
-
-body[data-theme-skin="bolt"] [data-tour="storage-quota"] {
-  font-size: 11px;
-  color: var(--color-muted-foreground);
+body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-line], [data-rail-entry="separator"]) {
+  width: calc(var(--bolt-rail-icon) + 10px);
+  height: 1px;
+  margin: 0;
+  border-color: var(--bolt-chrome-line) !important;
+}
+/* The keys are in the app menu, the storage is in the status bar. */
+body[data-theme-skin="bolt"]:has([data-app-menu-button]) [data-pro-rail] :is([data-tour="nav-shortcuts"], [data-rail-line]),
+body[data-theme-skin="bolt"]:has([data-status-bar]) [data-pro-rail] [data-tour="storage-quota"] {
+  display: none;
 }
 
-/* ─── 13. Scrollbars — Thunderbird's thin 8px native style ────────── */
+/* ── Tabs ── */
 
-body[data-theme-skin="bolt"] *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+body[data-theme-skin="bolt"] [data-tab-strips],
+body[data-theme-skin="bolt"] [data-pane-strip] {
+  height: calc(var(--bolt-tab) + 3px);
+  background-color: var(--bolt-tabs);
+  border-bottom: 0 !important;
+}
+body[data-theme-skin="bolt"] [data-pane-strip] {
+  padding: 3px 3px 0;
+}
+body[data-theme-skin="bolt"] [data-pro-tab] {
+  height: var(--bolt-tab);
+  min-width: 100px;
+  max-width: 250px;
+  margin-inline-end: 1px;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  background-color: transparent;
+  color: var(--color-foreground);
+  font-size: var(--bolt-text);
+  font-weight: 400;
+}
+body[data-theme-skin="bolt"] [data-pro-tab]:hover {
+  background-color: var(--bolt-hover);
+}
+body[data-theme-skin="bolt"] [data-pro-tab][data-active] {
+  background-color: var(--bolt-pane);
+}
+body[data-theme-skin="bolt"] [data-tab-line] {
+  height: 2px;
+  background-color: var(--color-primary);
 }
 
-body[data-theme-skin="bolt"] *::-webkit-scrollbar-thumb {
-  background-color: var(--color-border);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  border-radius: var(--radius-full);
+/* ── Folders ── */
+
+body[data-theme-skin="bolt"] :is([data-folder-header], [data-tour="sidebar"]) {
+  background-color: var(--bolt-pane);
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"]:has([data-folder-header]) [data-tour="sidebar"] {
+  padding-top: 4px;
+}
+body[data-theme-skin="bolt"] [data-folder-row] button > span {
+  line-height: 17px;
+}
+body[data-theme-skin="bolt"] [data-folder-header] {
+  height: 49px;
+  padding: 0 9px;
+  gap: 9px;
+  border: 0;
+}
+html[data-density="compact"] body[data-theme-skin="bolt"] [data-folder-header] {
+  height: 32px;
+  padding: 0 6px;
+}
+html[data-density="comfortable"] body[data-theme-skin="bolt"] [data-folder-header] {
+  height: 52px;
+}
+body[data-theme-skin="bolt"] :is([data-folder-header-get], [data-folder-header-options]) {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--bolt-radius);
+  color: var(--color-foreground);
+}
+/* Thunderbird has the accounts on a right click of the button. */
+body[data-theme-skin="bolt"] [data-folder-header-accounts] {
+  display: none;
+}
+body[data-theme-skin="bolt"] [data-folder-header-new] {
+  height: 31px;
+  padding-inline: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 85%, black);
+  border-radius: var(--bolt-radius);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: var(--bolt-text);
+  font-weight: 600;
+}
+html[data-density="comfortable"] body[data-theme-skin="bolt"] :is([data-folder-header-get], [data-folder-header-options]) {
+  width: 34px;
+  height: 34px;
+}
+html[data-density="compact"] body[data-theme-skin="bolt"] :is([data-folder-header-new], [data-folder-header-get], [data-folder-header-options]) {
+  height: 25px;
+}
+body[data-theme-skin="bolt"] [data-folder-row] {
+  height: var(--bolt-folder-row);
+  min-height: var(--bolt-folder-row);
+  margin: 0 3px;
+  padding-block: 0 !important;
+  border: 1px solid transparent;
+  border-radius: var(--bolt-radius);
+  font-size: var(--bolt-text);
+  font-weight: 400;
+  color: var(--bolt-row-text);
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-depth="0"] > :first-child {
+  padding-inline-start: 2px !important;
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-depth="1"] > :first-child {
+  padding-inline-start: 18px !important;
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-depth="2"] > :first-child {
+  padding-inline-start: 34px !important;
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-depth="3"] > :first-child {
+  padding-inline-start: 50px !important;
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-depth="4"] > :first-child {
+  padding-inline-start: 66px !important;
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-depth="5"] > :first-child {
+  padding-inline-start: 82px !important;
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-depth="6"] > :first-child {
+  padding-inline-start: 98px !important;
+}
+body[data-theme-skin="bolt"] [data-folder-row]:hover {
+  background-color: var(--bolt-hover);
+}
+body[data-theme-skin="bolt"] [data-folder-row][data-selected="true"] {
+  background-color: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+body[data-theme-skin="bolt"] [data-folder-row]:is([data-has-unread], [data-folder-account]) {
+  font-weight: 700;
+}
+body[data-theme-skin="bolt"] [data-folder-unread] {
+  height: 16px;
+  padding: 1px 4px;
+  border-radius: 1000px;
+  background-color: var(--bolt-badge-bg);
+  color: var(--bolt-badge-text);
+  font-size: var(--bolt-badge);
+  font-weight: 700;
+  line-height: 14px;
 }
 
-body[data-theme-skin="bolt"] *::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-muted-foreground);
+/* ── The message's header ── */
+
+body[data-theme-skin="bolt"] :is([data-reader-subject], [data-reader-subject] > [data-reader-header]) {
+  border-color: var(--bolt-line);
+  background-color: var(--bolt-pane);
+}
+body[data-theme-skin="bolt"] [data-reader-subject]:has(> [data-reader-header]) > :last-child {
+  padding: 5px 9px 9px !important;
+}
+body[data-theme-skin="bolt"] [data-reader-header] {
+  padding: 5px 9px 0 !important;
+  font-size: var(--bolt-text);
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] [data-reader-header] > div:first-child {
+  gap: 6px !important;
+}
+body[data-theme-skin="bolt"] [data-reader-header] > div:first-child > button {
+  margin-top: 4.5px;
+}
+body[data-theme-skin="bolt"] [data-reader-sender],
+body[data-theme-skin="bolt"] [data-reader-sender] :is(button, a, span, div),
+body[data-theme-skin="bolt"] [data-reader-header] :is([data-message-recipients], [data-message-recipients] *, [data-conversation-date]) {
+  font-size: var(--bolt-text);
+  font-weight: 400;
+  line-height: var(--bolt-line-height);
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] [data-reader-header] [data-message-recipients] {
+  min-height: 21px;
+  margin-top: 8px;
+}
+body[data-theme-skin="bolt"] [data-reader-subject-text] {
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 24px;
+  color: var(--color-foreground);
+}
+body[data-theme-skin="bolt"] [data-reader-star] {
+  width: 24px;
+  height: 24px;
+  margin: 0 -4px 0 0;
+}
+[dir="rtl"] body[data-theme-skin="bolt"] [data-reader-star] {
+  margin: 0 0 0 -4px;
+}
+body[data-theme-skin="bolt"] [data-reader-header-actions] {
+  gap: 3px;
+}
+body[data-theme-skin="bolt"] [data-reader-header-actions] [data-reader-action] {
+  height: var(--bolt-header-button);
+  min-width: 24px;
+  padding: 1px 3px;
+  gap: 3px;
+  border: 1px solid var(--bolt-button-line);
+  border-radius: var(--bolt-radius);
+  background-color: transparent;
+  color: var(--color-foreground);
+  font-size: var(--bolt-text);
+  font-weight: 400;
+}
+body[data-theme-skin="bolt"] [data-reader-header-actions] [data-reader-action] > :is(span, svg) {
+  font-size: inherit;
+  line-height: 16px;
+}
+body[data-theme-skin="bolt"] [data-reader-header-actions] [data-reader-action]:hover {
+  background-color: var(--bolt-hover);
+}
+body[data-theme-skin="bolt"] [data-reader-header] [data-avatar] {
+  width: var(--bolt-avatar);
+  height: var(--bolt-avatar);
+  font-size: var(--bolt-small);
+  box-shadow: none;
 }
 
-/* ─── 14. Inputs — Thunderbird's flat field style ────────────────── */
+/* ── Attachments below the message ── */
 
-body[data-theme-skin="bolt"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-body[data-theme-skin="bolt"] select,
-body[data-theme-skin="bolt"] textarea {
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-input);
-  font-size: 13px;
+body[data-theme-skin="bolt"] [data-attachment-bar] {
+  padding: 3px 6px;
+  border-top: 1px solid var(--bolt-line);
+  background-color: var(--bolt-pane);
+  font-size: var(--bolt-text);
 }
 
-body[data-theme-skin="bolt"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
-body[data-theme-skin="bolt"] select:focus,
-body[data-theme-skin="bolt"] textarea:focus {
-  border-color: var(--color-ring);
-  outline: 1px solid var(--color-ring);
-  outline-offset: -2px;
+/* ── Status bar ── */
+
+body[data-theme-skin="bolt"] [data-status-bar] {
+  height: 24px;
+  min-height: 24px;
+  padding-inline: 6px;
+  border-top: 1px solid var(--bolt-chrome-line);
+  background-color: var(--bolt-pane);
+  color: var(--bolt-chrome-text);
+  font-size: var(--bolt-text);
+}
+
+/* ── Today ── */
+
+body[data-theme-skin="bolt"] [data-side-panel] {
+  background-color: var(--bolt-pane);
+  border-inline-start: 1px solid var(--bolt-line);
+  font-size: var(--bolt-text);
+}
+body[data-theme-skin="bolt"] [data-side-rail] {
+  display: none;
+}
+
+/* ── Several messages selected ── */
+
+body[data-theme-skin="bolt"] [data-selection-summary-list] {
+  max-width: none;
+  margin: 0;
+  padding: 0 12px;
+}
+body[data-theme-skin="bolt"] [data-selection-summary-line] {
+  border-radius: 0;
+  border-bottom: 1px solid var(--bolt-line);
+  font-size: var(--bolt-text);
+}
+
+/* ── Menus, dialogs, fields and buttons everywhere ── */
+
+body[data-theme-skin="bolt"] [role="menu"] {
+  padding: 4px;
+  border: 1px solid var(--bolt-line);
+  border-radius: 8px;
+  background-color: var(--color-popover);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+body[data-theme-skin="bolt"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
+  min-height: 24px;
+  padding: var(--bolt-menu-pad) 8px;
+  border-radius: var(--bolt-radius);
+  font-size: var(--bolt-text);
+}
+body[data-theme-skin="bolt"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):is(:hover, :focus-visible) {
+  background-color: var(--bolt-hover);
+}
+body[data-theme-skin="bolt"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
+  border-radius: var(--bolt-radius);
+}
+body[data-theme-skin="bolt"] [role="dialog"] {
+  border-radius: 8px;
 }
