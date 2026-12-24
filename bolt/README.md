@@ -38,6 +38,7 @@ Older versions of Bulwark take the same package as a colour theme.
 | `manifest.json` | The colours for light and dark, the text size, and the `layout` block that arranges the window |
 | `skin.css` | Sizes, spacing and lines of the parts |
 | `theme.css` | The same colours for the directory and for Bulwark's oldest versions |
+| `CHANGELOG.md` | What changed in each version, shown to admins before they update |
 
 `skin.css` uses only the `data-` hooks Bulwark lists for themes. After a change,
 check it against a checkout of the webmail:
