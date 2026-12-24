@@ -7,6 +7,7 @@
   "type": "theme",
   "variants": ["light", "dark"],
   "minAppVersion": "1.0.0",
+  "screenshots": ["media/screenshots/1-mail.webp", "media/screenshots/2-mail-dark.webp"],
 
   "layout": {
     "proInterface": true,
