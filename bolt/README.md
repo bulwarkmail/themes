@@ -23,8 +23,8 @@ another theme.
 - The density setting picks between Thunderbird's three: Compact is Compact,
   Regular is Default, Comfortable is Relaxed.
 
-Bulwark's icons, sender pictures, corners and the way a message is set stay as
-they are.
+Bulwark's icons, sender pictures and corners stay as they are, and so do the
+margins around a message's text.
 
 Older versions of Bulwark take the same package as a colour theme.
 

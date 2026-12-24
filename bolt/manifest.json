@@ -19,7 +19,7 @@
     "showTasksApp": true,
     "mailLayout": "split",
     "emptyPane": true,
-    "paneSizes": { "folders": 240, "list": 434, "listHeight": 349 },
+    "paneSizes": { "folders": 240, "list": 434, "listHeight": 350 },
     "density": "regular",
     "listHeader": true,
     "listColumns": false,
