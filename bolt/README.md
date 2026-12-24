@@ -24,7 +24,10 @@ another theme.
   Regular is Default, Comfortable is Relaxed.
 
 Bulwark's icons, sender pictures and corners stay as they are, and so do the
-margins around a message's text.
+margins around a message's text. The frame is Bulwark's own too: the app rail,
+the top bar and the tabs share one ground, and the search stands over the
+message list. Calendar, tasks, contacts, files, settings, panels and dialogs use
+the same text sizes, buttons and fields as the mail.
 
 Older versions of Bulwark take the same package as a colour theme.
 
