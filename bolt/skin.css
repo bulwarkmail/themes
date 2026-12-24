@@ -1126,6 +1126,11 @@ body[data-theme-skin="bolt"] [data-reader-star] {
 [dir="rtl"] body[data-theme-skin="bolt"] [data-reader-star] {
   margin: 0 0 0 -4px;
 }
+/* The filled star says that it is on. */
+body[data-theme-skin="bolt"] [data-reader-star][aria-pressed="true"]:not(:hover) {
+  border-color: transparent;
+  background-color: transparent;
+}
 body[data-theme-skin="bolt"] [data-reader-header-actions] {
   align-items: center;
   gap: 3px;
