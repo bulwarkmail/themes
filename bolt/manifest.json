@@ -65,10 +65,10 @@
       "secondary-foreground": "#18181b",
 
       "muted": "#f7f7f8",
-      "muted-foreground": "#71717a",
+      "muted-foreground": "#62626b",
 
-      "accent": "#f0f8ff",
-      "accent-foreground": "#175fb6",
+      "accent": "#dae7f5",
+      "accent-foreground": "#18181b",
 
       "destructive": "#b91c1c",
       "destructive-foreground": "#ffffff",
@@ -79,8 +79,8 @@
       "sidebar": "#fafafa",
       "sidebar-foreground": "#18181b",
       "sidebar-border": "#d9d9de",
-      "sidebar-accent": "#f0f8ff",
-      "sidebar-accent-foreground": "#175fb6",
+      "sidebar-accent": "#dae7f5",
+      "sidebar-accent-foreground": "#18181b",
 
       "card": "#fcfcfd",
       "card-foreground": "#18181b",
@@ -92,7 +92,7 @@
       "info": "#1373d9",
       "info-foreground": "#ffffff",
 
-      "selection": "#dbebfb",
+      "selection": "#d9e7f8",
       "selection-foreground": "#18181b",
       "unread": "#16a34a",
 
@@ -118,10 +118,10 @@
       "secondary-foreground": "#f7f7f8",
 
       "muted": "#232326",
-      "muted-foreground": "#a1a1aa",
+      "muted-foreground": "#b4b4bd",
 
-      "accent": "#262c40",
-      "accent-foreground": "#58c9ff",
+      "accent": "#2e3e48",
+      "accent-foreground": "#f7f7f8",
 
       "destructive": "#f87171",
       "destructive-foreground": "#18181b",
@@ -132,8 +132,8 @@
       "sidebar": "#27272a",
       "sidebar-foreground": "#f7f7f8",
       "sidebar-border": "#4c4d58",
-      "sidebar-accent": "#262c40",
-      "sidebar-accent-foreground": "#58c9ff",
+      "sidebar-accent": "#2e3e48",
+      "sidebar-accent-foreground": "#f7f7f8",
 
       "card": "#2b2b2f",
       "card-foreground": "#f7f7f8",
@@ -145,7 +145,7 @@
       "info": "#58c9ff",
       "info-foreground": "#18181b",
 
-      "selection": "#2f4a5a",
+      "selection": "#284454",
       "selection-foreground": "#f7f7f8",
       "unread": "#4ade80",
 
