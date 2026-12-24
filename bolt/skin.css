@@ -171,7 +171,7 @@ html.dark body[data-theme-skin="bolt"] {
   --bolt-line: #52525b;
   --bolt-line-strong: #71717a;
   --bolt-pane: #27272a;
-  --bolt-strip: #202023;
+  --bolt-strip: #111113;
   --bolt-row-text: #f4f4f5;
   --bolt-mark: #92929c;
   --bolt-deep: #232326;
@@ -229,7 +229,8 @@ body[data-theme-skin="bolt"] :is([data-button="ghost"], [data-button="outline"])
   background-color: var(--bolt-tint);
   color: var(--color-primary);
 }
-body[data-theme-skin="bolt"] :is([data-field], select:not([data-composer-from] *)) {
+body[data-theme-skin="bolt"] [data-field],
+body[data-theme-skin="bolt"] select:not([data-composer-from] *) {
   height: var(--bolt-field);
   min-height: 0;
   padding-block: 0;
@@ -798,9 +799,6 @@ body[data-theme-skin="bolt"] [data-app-menu-button] {
 body[data-theme-skin="bolt"] [data-tab-bodies] {
   border-top: 1px solid var(--bolt-chrome-line);
 }
-body[data-theme-skin="bolt"] [data-tab-strips] ~ [data-tab-bodies] {
-  border-top: 0;
-}
 body[data-theme-skin="bolt"] [data-pro-rail] ~ * [data-tab-bodies] {
   border-inline-start: 1px solid var(--bolt-chrome-line);
 }
@@ -837,7 +835,7 @@ body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rai
   height: var(--bolt-rail-icon);
   color: inherit;
 }
-body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rail-entry="separator"]), [data-rail-fixed], [data-rail-button], [data-account-button]):is(:hover, [aria-expanded="true"]) {
+body[data-theme-skin="bolt"] [data-pro-rail] :is([data-rail-entry]:not([data-rail-entry="separator"]), [data-rail-fixed], [data-rail-button], [data-account-button]):not([aria-current="page"]):is(:hover, [aria-expanded="true"]) {
   background-color: var(--bolt-hover);
   color: var(--bolt-chrome-text);
 }
@@ -864,13 +862,15 @@ body[data-theme-skin="bolt"] [data-pro-rail] [data-rail-badge] {
   font-size: 0.625rem;
   font-weight: 700;
 }
-body[data-theme-skin="bolt"] [data-pro-rail] [data-account-button] [data-avatar] {
+body[data-theme-skin="bolt"] [data-pro-rail] [data-account-button] :is([data-avatar], [data-avatar] > :empty) {
+  display: flex;
   width: calc(var(--bolt-rail-icon) + 4px);
   height: calc(var(--bolt-rail-icon) + 4px);
   font-size: 0.625rem;
 }
 /* On the status bar's line. */
 body[data-theme-skin="bolt"] [data-pro-rail] [data-rail-fold] {
+  display: flex;
   width: var(--bolt-rail-button);
   height: 1.5rem;
   color: var(--bolt-calm);
@@ -887,6 +887,12 @@ body[data-theme-skin="bolt"] :is([data-tab-strips], [data-pane-strip]) {
   height: calc(var(--bolt-tab) + 3px);
   background-color: var(--bolt-pane);
   border-bottom: 0 !important;
+}
+/* Its last pixel is the line of the panes, which the tab in front covers. */
+body[data-theme-skin="bolt"] :is([data-tab-strips], :not([data-tab-strips]) > [data-pane-strip]) {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
 }
 body[data-theme-skin="bolt"] [data-pane-strip] {
   padding: 3px 3px 0;
