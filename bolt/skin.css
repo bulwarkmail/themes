@@ -930,12 +930,6 @@ body[data-theme-skin="bolt"] [data-pro-tab]:has([data-tab-line]) {
 body[data-theme-skin="bolt"] [data-tab-line] {
   display: none;
 }
-body[data-theme-skin="bolt"] [data-tab-close] {
-  display: flex;
-}
-body[data-theme-skin="bolt"] [data-pro-tab]:has([data-tab-close]) > [role="tab"] {
-  padding-inline-end: 28px;
-}
 
 /* ── Folders ── */
 
