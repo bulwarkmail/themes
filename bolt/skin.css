@@ -907,7 +907,7 @@ body[data-theme-skin="bolt"] [data-pro-tab] {
   max-width: 250px;
   border: 1px solid transparent;
   border-bottom: 0;
-  border-radius: var(--bolt-radius) var(--bolt-radius) 0 0;
+  border-radius: 0;
   background-color: transparent;
   color: var(--bolt-calm);
   font-size: var(--bolt-text);
@@ -923,12 +923,10 @@ body[data-theme-skin="bolt"] [data-pro-tab][data-active] {
   background-color: var(--bolt-pane);
   color: var(--bolt-row-text);
 }
-body[data-theme-skin="bolt"] [data-pro-tab]:has([data-tab-line]) {
-  border-top-color: var(--color-primary) !important;
-  box-shadow: inset 0 1px var(--color-primary);
-}
+/* A bar of its own, as thick at its ends as in the middle: a border would bend with the corners. */
 body[data-theme-skin="bolt"] [data-tab-line] {
-  display: none;
+  inset: -1px -1px auto;
+  height: 2px;
 }
 
 /* ── Folders ── */
