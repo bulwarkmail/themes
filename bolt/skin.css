@@ -81,7 +81,7 @@ html[data-density="extra-compact"] body[data-theme-skin="bolt"] {
   --bolt-card: 63px;
   --bolt-head: 27px;
   --bolt-tab: 30px;
-  --bolt-menu-pad: 3px;
+  --bolt-menu-pad: 3.5px;
   --bolt-list-button: 25px;
   --bolt-card-pad: 0;
   --bolt-card-end: 4px;
@@ -482,6 +482,9 @@ body[data-theme-skin="bolt"] [data-pane-strip] {
 body[data-theme-skin="bolt"] [data-pane-strip] {
   padding: 3px 3px 0;
 }
+body[data-theme-skin="bolt"] [data-tab-scroller] {
+  padding: 0;
+}
 body[data-theme-skin="bolt"] [data-pro-tab] {
   height: var(--bolt-tab);
   min-width: 100px;
@@ -490,7 +493,7 @@ body[data-theme-skin="bolt"] [data-pro-tab] {
   border: 0;
   border-radius: 4px 4px 0 0;
   background-color: transparent;
-  color: var(--color-foreground);
+  color: var(--bolt-chrome-text);
   font-size: var(--bolt-text);
   font-weight: 400;
 }
@@ -499,6 +502,7 @@ body[data-theme-skin="bolt"] [data-pro-tab]:hover {
 }
 body[data-theme-skin="bolt"] [data-pro-tab][data-active] {
   background-color: var(--bolt-pane);
+  color: var(--bolt-row-text);
 }
 body[data-theme-skin="bolt"] [data-tab-close] {
   display: flex;
@@ -774,10 +778,10 @@ body[data-theme-skin="bolt"] [data-selection-summary-line] {
 /* ── Menus, dialogs, fields and buttons everywhere ── */
 
 body[data-theme-skin="bolt"] [role="menu"] {
-  padding: 4px;
-  border: 1px solid var(--bolt-line);
+  padding: 0 4px;
+  border: 1px solid var(--bolt-line-strong);
   border-radius: 8px;
-  background-color: var(--color-popover);
+  background-color: var(--bolt-deep);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 body[data-theme-skin="bolt"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
@@ -785,6 +789,20 @@ body[data-theme-skin="bolt"] :is([role="menuitem"], [role="menuitemcheckbox"], [
   padding: var(--bolt-menu-pad) 8px;
   border-radius: var(--bolt-radius);
   font-size: var(--bolt-text);
+  line-height: 17px;
+}
+body[data-theme-skin="bolt"] [role="menu"] [role="separator"] {
+  margin: 3.35px 0;
+}
+body[data-theme-skin="bolt"] [data-menu-icon-row] {
+  padding: 0;
+  gap: 8px;
+}
+body[data-theme-skin="bolt"] [data-menu-icon-row] [role="menuitem"] {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
 }
 body[data-theme-skin="bolt"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):is(:hover, :focus-visible) {
   background-color: var(--bolt-hover);
