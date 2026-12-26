@@ -18,8 +18,10 @@ body[data-theme-skin="bolt"] {
   --bolt-small: 0.79167rem;
   --bolt-badge: 0.70833rem;
   --bolt-bar: calc(var(--bolt-field) + 10px);
+  --bolt-tab: calc(var(--bolt-list-header) - 2px);
   --bolt-row-head: max(var(--bolt-list-header), calc(var(--bolt-field) + 6px));
   --bolt-rail: 45px;
+  --frame-rail: calc(var(--bolt-rail) - 1px);
   --bolt-rail-pad: 7px;
   --bolt-rail-gap: 15px;
   --bolt-rail-icon: 20px;
@@ -33,7 +35,6 @@ body[data-theme-skin="bolt"] {
   --bolt-replies-end: 0;
   --bolt-pin: 2.25rem;
   --bolt-head: 1.875rem;
-  --bolt-tab: 2.0625rem;
   --bolt-header-button: 1.5rem;
   --bolt-avatar: 26px;
   --bolt-initials: 0.75rem;
@@ -117,7 +118,6 @@ html[data-density="extra-compact"] body[data-theme-skin="bolt"] {
   --bolt-gap: 3px;
   --bolt-card: 3.9375rem;
   --bolt-head: 1.6875rem;
-  --bolt-tab: 1.875rem;
   --bolt-menu-pad: 3.5px;
   --bolt-list-button: 1.5625rem;
   --bolt-card-pad: 0;
@@ -149,7 +149,6 @@ html[data-density="comfortable"] body[data-theme-skin="bolt"] {
   --bolt-gap: 9px;
   --bolt-card: 5.3125rem;
   --bolt-head: 2.5rem;
-  --bolt-tab: 2.4375rem;
   --bolt-header-button: 1.875rem;
   --bolt-avatar: 32px;
   --bolt-menu-pad: 9px;
@@ -775,7 +774,7 @@ body[data-theme-skin="bolt"] [data-top-bar-part="start"] {
   flex: 0 0 auto;
   min-width: calc(var(--bolt-folders) + 3px);
 }
-body[data-theme-skin="bolt"] [data-pro-rail] ~ * [data-top-bar-part="start"] {
+body[data-theme-skin="bolt"] :is([data-pro-rail] ~ *, [data-window-frame]:has([data-pro-rail]) > [data-top-bar]) [data-top-bar-part="start"] {
   min-width: calc(var(--bolt-folders) + 4px);
 }
 body[data-theme-skin="bolt"] [data-top-bar-search] {
@@ -805,6 +804,10 @@ body[data-theme-skin="bolt"] [data-pro-rail] ~ * [data-tab-bodies] {
 body[data-theme-skin="bolt"] [data-top-bar] ~ * :is([data-side-panel], [data-side-rail]):not([data-tab-bodies] *) {
   border-top: 1px solid var(--bolt-chrome-line);
 }
+/* Beside the tabs, which have no line above them either. */
+body[data-theme-skin="bolt"] [data-window-frame]:has([data-tab-strips]) :is([data-side-panel], [data-side-rail]):not([data-tab-bodies] *) {
+  border-top-color: transparent;
+}
 
 /* ── The rail of the apps ── */
 
@@ -817,6 +820,10 @@ body[data-theme-skin="bolt"] [data-pro-rail] [data-rail-list] {
   width: 100%;
   gap: var(--bolt-rail-gap);
   padding: calc((var(--bolt-bar) - var(--bolt-rail-button)) / 2) 0;
+}
+/* Below the bar with the search it begins level with the first line of the panes, as the strip at the other side. */
+body[data-theme-skin="bolt"] [data-window-frame] [data-pro-rail] [data-rail-list="top"] {
+  padding-top: calc((var(--bolt-list-header) - var(--bolt-rail-button)) / 2 + 1px);
 }
 body[data-theme-skin="bolt"] [data-pro-rail] [data-rail-list="foot"] {
   gap: 9px;
@@ -888,7 +895,10 @@ body[data-theme-skin="bolt"] :is([data-tab-strips], [data-pane-strip]) {
   background-color: var(--bolt-pane);
   border-bottom: 0 !important;
 }
-/* Its last pixel is the line of the panes, which the tab in front covers. */
+/* Its last pixel is the line of the panes, below the tab in front too. */
+body[data-theme-skin="bolt"] [data-tab-strips]::after {
+  background-color: var(--bolt-chrome-line);
+}
 body[data-theme-skin="bolt"] :is([data-tab-strips], :not([data-tab-strips]) > [data-pane-strip]) {
   position: relative;
   z-index: 1;
@@ -917,7 +927,6 @@ body[data-theme-skin="bolt"] [data-pro-tab]:not([data-active]):hover {
   background-color: var(--bolt-hover);
   color: var(--bolt-row-text);
 }
-/* The tab in front opens into its pane: no line below it. */
 body[data-theme-skin="bolt"] [data-pro-tab][data-active] {
   border-color: var(--bolt-chrome-line) !important;
   background-color: var(--bolt-pane);
@@ -1200,6 +1209,7 @@ body[data-theme-skin="bolt"] [data-status-bar] {
 
 body[data-theme-skin="bolt"] [data-side-rail] {
   width: calc(var(--bolt-rail) - 1px);
+  gap: var(--bolt-rail-gap);
   padding-top: calc((var(--bolt-list-header) - var(--bolt-rail-button)) / 2);
 }
 body[data-theme-skin="bolt"] [data-side-rail] > button {
