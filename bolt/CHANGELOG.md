@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1
+
+For Bulwark 1.26. Older versions look as before.
+
+### Changed
+- The rail starts below the bar with the search, level with the strip at the other side, and both have the same spacing.
+- The line below the tabs runs on under the open tab, level with the line below the side panel's name.
+
 ## 2.0.0 (2026-12-24)
 
 Bolt now arranges the window like Thunderbird and no longer changes only the
