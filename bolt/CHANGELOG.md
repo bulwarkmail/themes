@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.1
+## 2.0.1 (2026-12-27)
 
 For Bulwark 1.26. Older versions look as before.
 
