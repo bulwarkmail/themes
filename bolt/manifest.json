@@ -1,7 +1,7 @@
 {
   "id": "bolt",
   "name": "Bolt",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "Bulwark Mail Community",
   "description": "A Thunderbird-like look and arrangement: tabs, cards or a table, the buttons in the message, compact sizes and Thunderbird's keys, in light and dark. Not affiliated with Mozilla.",
   "type": "theme",
