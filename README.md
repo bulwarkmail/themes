@@ -174,14 +174,19 @@ Bolt is the exception: its owner submits it in the directory.
 | [Poimandres](poimandres/)   | Light, Dark | Minimal dark indigo with mint accents                    |
 | [Vesper](vesper/)           | Light, Dark | High-contrast obsidian with muted amber accents          |
 | [Horizon](horizon/)         | Light, Dark | Warm dusk dark with coral accents and soft light         |
+| [Nord](nord/)               | Light, Dark | Arctic blues and greys                                   |
+| [Catppuccin](catppuccin/)   | Light, Dark | Soft pastels (Latte and Mocha)                           |
+| [Solarized](solarized/)     | Light, Dark | Warm paper and deep teal                                 |
+| [Roundcube Elastic](roundcube-elastic/) | Light, Dark | Looks and arranges the window like Roundcube's Elastic skin |
 | [Slate](slate/)             | Light, Dark | Cool greys, rounded panes on a darker frame, by l4kr     |
 | [Bolt](bolt/)               | Light, Dark | Looks like the Thunderbird desktop app (v2)              |
 
 ### Built-in themes (included with Bulwark Mail)
 
-- **Nord** — Arctic, north-bluish palette
-- **Catppuccin** — Soothing pastel (Latte/Mocha)
-- **Solarized** — Precision colors by Ethan Schoonover
+- **Flat fields**: neutral grounds, square panes and raspberry as a small mark
+- **Qui**: zinc and blue
+- **Aurora Glass**: frosted panes over an indigo and cyan ground
+- **Onyx**: black and graphite without a brand colour
 
 ## Theme API v2 (advanced manifests)
 
