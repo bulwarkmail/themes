@@ -3,8 +3,139 @@
   "name": "Dracula",
   "version": "1.0.0",
   "author": "Bulwark Mail Community",
-  "description": "Dark theme inspired by the popular Dracula color scheme",
+  "description": "High-contrast charcoal and purple from the Dracula Classic palette in dark mode, paired with the Alucard palette in light mode. Not affiliated with Dracula Theme.",
   "type": "theme",
   "variants": ["light", "dark"],
-  "minAppVersion": "1.0.0"
+  "license": "AGPL-3.0",
+  "minAppVersion": "1.0.0",
+  "screenshots": [
+    "media/screenshots/1-mail.webp",
+    "media/screenshots/2-mail-dark.webp",
+    "media/screenshots/3-calendar.webp"
+  ],
+
+  "apiVersion": 2,
+  "derive": false,
+  "radii": {
+    "sm": "4px",
+    "md": "6px",
+    "lg": "8px",
+    "xl": "10px"
+  },
+
+  "tokens": {
+    "light": {
+      "border": "#d9d4be",
+      "input": "#7d775b",
+      "ring": "#644ac9",
+
+      "background": "#fffbeb",
+      "foreground": "#1f1f1f",
+
+      "primary": "#644ac9",
+      "primary-foreground": "#ffffff",
+
+      "secondary": "#f3efdc",
+      "secondary-foreground": "#1f1f1f",
+
+      "muted": "#ece7d3",
+      "muted-foreground": "#59543e",
+
+      "accent": "#e4e1eb",
+      "accent-foreground": "#1f1f1f",
+
+      "destructive": "#cb3a2a",
+      "destructive-foreground": "#ffffff",
+
+      "popover": "#fffdf5",
+      "popover-foreground": "#1f1f1f",
+
+      "sidebar": "#f3efdc",
+      "sidebar-foreground": "#1f1f1f",
+      "sidebar-border": "#d9d4be",
+      "sidebar-accent": "#e5e0cc",
+      "sidebar-accent-foreground": "#1f1f1f",
+
+      "card": "#fffdf5",
+      "card-foreground": "#1f1f1f",
+
+      "success": "#14710a",
+      "success-foreground": "#ffffff",
+      "warning": "#a34d14",
+      "warning-foreground": "#ffffff",
+      "info": "#036a96",
+      "info-foreground": "#ffffff",
+
+      "note": "#f7f0cf",
+      "note-foreground": "#1f1f1f",
+      "note-border": "#d6ca8d",
+
+      "selection": "#dcd9ea",
+      "selection-foreground": "#1f1f1f",
+      "unread": "#a3144d",
+
+      "chart-1": "#644ac9",
+      "chart-2": "#036a96",
+      "chart-3": "#14710a",
+      "chart-4": "#a34d14",
+      "chart-5": "#a3144d"
+    },
+
+    "dark": {
+      "border": "#44475a",
+      "input": "#8b95c4",
+      "ring": "#bd93f9",
+
+      "background": "#282a36",
+      "foreground": "#f8f8f2",
+
+      "primary": "#bd93f9",
+      "primary-foreground": "#1e1f29",
+
+      "secondary": "#21222c",
+      "secondary-foreground": "#f8f8f2",
+
+      "muted": "#343746",
+      "muted-foreground": "#b0b7d7",
+
+      "accent": "#3b3e50",
+      "accent-foreground": "#f8f8f2",
+
+      "destructive": "#ff6e6e",
+      "destructive-foreground": "#1e1f29",
+
+      "popover": "#303341",
+      "popover-foreground": "#f8f8f2",
+
+      "sidebar": "#21222c",
+      "sidebar-foreground": "#f8f8f2",
+      "sidebar-border": "#3d4054",
+      "sidebar-accent": "#343746",
+      "sidebar-accent-foreground": "#f8f8f2",
+
+      "card": "#303341",
+      "card-foreground": "#f8f8f2",
+
+      "success": "#50fa7b",
+      "success-foreground": "#1e1f29",
+      "warning": "#ffb86c",
+      "warning-foreground": "#1e1f29",
+      "info": "#8be9fd",
+      "info-foreground": "#1e1f29",
+
+      "note": "#37362a",
+      "note-foreground": "#f8f8f2",
+      "note-border": "#6e6a3d",
+
+      "selection": "#44475a",
+      "selection-foreground": "#f8f8f2",
+      "unread": "#ff79c6",
+
+      "chart-1": "#bd93f9",
+      "chart-2": "#8be9fd",
+      "chart-3": "#50fa7b",
+      "chart-4": "#ffb86c",
+      "chart-5": "#ff79c6"
+    }
+  }
 }
