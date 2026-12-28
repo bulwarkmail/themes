@@ -1,0 +1,150 @@
+/* Primer uses blue for current items, green for creation and the quiet canvas for read threads. */
+body[data-theme-skin="github"] {
+  --mv-canvas: var(--color-sidebar);
+  --mv-search-bg: var(--color-muted);
+  --mv-nav-hover: var(--color-muted);
+  --mv-nav-selected: var(--color-selection);
+  --mv-compose-bg: var(--color-primary);
+  --mv-compose-fg: var(--color-primary-foreground);
+  --mv-row-read: var(--color-muted);
+  --mv-row-unread: var(--color-background);
+  --mail-rule: var(--color-border);
+}
+
+body[data-theme-skin="github"] [data-field]:not([aria-invalid="true"]) {
+  border-color: var(--color-input);
+}
+
+body[data-theme-skin="github"] :is([data-side-pane], div:has(> [data-window-rail])) {
+  background-color: var(--color-sidebar);
+}
+
+body[data-theme-skin="github"] div:has(> [data-window-rail]) {
+  border: 0 !important;
+}
+
+body[data-theme-skin="github"] [data-folder-row][data-folder-role] svg {
+  color: var(--color-muted-foreground);
+}
+
+body[data-theme-skin="github"] [data-folder-row][data-selected="true"] {
+  background-color: var(--color-selection);
+  color: var(--color-selection-foreground);
+  font-weight: 600;
+}
+
+body[data-theme-skin="github"] [data-folder-row][data-folder-role][data-selected="true"] svg {
+  color: var(--color-primary);
+}
+
+body[data-theme-skin="github"] [data-rail-badge] {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+body[data-theme-skin="github"] section:has([data-pane="list"]),
+body[data-theme-skin="github"] [data-tour="email-list"] :is([data-menu-row]:not([data-checked]), [role="checkbox"]:has([data-avatar])) {
+  box-shadow: none;
+}
+
+body[data-theme-skin="github"] [data-tour="email-list"] :is([data-menu-row], [role="presentation"]:has(> [data-menu-row])) {
+  border-bottom-color: var(--mail-rule);
+}
+
+body[data-theme-skin="github"] [data-menu-row][data-unread="true"]:not([data-row-tinted], [aria-current="true"], [data-checked], :hover) {
+  background-color: var(--mv-row-unread);
+}
+
+body[data-theme-skin="github"] [data-menu-row][data-unread="false"]:not([data-row-tinted], [aria-current="true"], [data-checked], :hover) {
+  background-color: var(--mv-row-read);
+}
+
+body[data-theme-skin="github"] [data-tour="email-list"] [data-menu-row][aria-current="true"]:not([data-row-tinted]) {
+  background-color: var(--color-selection);
+  color: var(--color-selection-foreground);
+}
+
+body[data-theme-skin="github"] [data-row-part="replies"] {
+  padding-inline: 3px;
+  background: none;
+  color: var(--color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-theme-skin="github"] [data-row-part="date"] {
+  font-weight: 400;
+  color: var(--color-muted-foreground);
+}
+
+body[data-theme-skin="github"] [data-avatar]:not(:has(img, svg)) {
+  background-color: var(--color-muted) !important;
+  color: var(--color-foreground) !important;
+}
+
+body[data-theme-skin="github"] :is([data-reader-scroll], [data-reader-empty]) {
+  background-color: var(--color-background);
+}
+
+body[data-theme-skin="github"] [data-toolbar-group] [data-button="ghost"] > svg {
+  color: inherit;
+}
+
+body[data-theme-skin="github"] [data-reader-body]:not([data-reader-light]) [data-reader-plain] a {
+  color: var(--color-primary);
+  text-underline-offset: .15em;
+}
+
+body[data-theme-skin="github"] :is([data-viewer-top-toolbar], [data-mail-search-bar], [data-list-header], [data-app-bar]) {
+  background-color: var(--color-secondary);
+}
+
+body[data-theme-skin="github"] [data-reader-subject-text] {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+body[data-theme-skin="github"] [data-row-text="stacked"]:has([data-avatar]) {
+  --density-item-py: 10px;
+}
+
+body[data-theme-skin="github"] [data-tour="email-list"] [data-menu-row][aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background-color: var(--color-primary);
+  pointer-events: none;
+}
+
+body[data-theme-skin="github"] [data-rail-compose] {
+  background-color: var(--color-success);
+  color: var(--color-success-foreground);
+  border-radius: 6px;
+}
+
+body[data-theme-skin="github"] [data-rail-compose]:hover {
+  background-color: color-mix(in srgb, var(--color-success) 90%, var(--color-foreground));
+}
+
+body[data-theme-skin="github"] [data-row-part="sender"] {
+  font-size: .8125rem;
+}
+
+body[data-theme-skin="github"] [data-folder-counts] [data-folder-unread] {
+  background-color: var(--color-accent);
+  padding-inline: 6px;
+  border-radius: 10px;
+  font-size: .75rem;
+}
+
+body[data-theme-skin="github"] [data-tab-line] {
+  height: 2px;
+  background-color: #fd8c73;
+}
+
+body[data-theme-skin="github"] [data-reader-body]:not([data-reader-light]) [data-reader-plain] a {
+  text-decoration: underline;
+}
