@@ -130,6 +130,29 @@ Themes work by overriding CSS custom properties. Define colors for `:root` (ligh
 - No `expression()`, `-moz-binding`, or `behavior:`
 - Maximum ZIP size: **1 MB**
 
+## Releasing
+
+A theme in the directory has a banner and screenshots, named in its
+`manifest.json` as `banner` and `screenshots`. The banner is a 1600x900 WebP of
+at most 512 KB. Cards show only its middle 12:5, so keep what matters there.
+
+1. Raise `version` in the theme's `manifest.json` and say what changed in its
+   `CHANGELOG.md`.
+2. Run the checks:
+
+   ```bash
+   node check-contrast.mjs <theme>
+   node check-hooks.mjs ../webmail
+   node check-tag.mjs <theme>@<version>
+   ```
+
+3. Once it is on `main`, push the tag `<theme>@<version>`, one tag per push.
+   The [Publish workflow](.github/workflows/publish.yml) submits it to
+   [extensions.bulwarkmail.org](https://extensions.bulwarkmail.org), where it
+   is reviewed before it goes live.
+
+Bolt is the exception: its owner submits it in the directory.
+
 ## Available themes
 
 | Theme                       | Variants    | Description                                              |

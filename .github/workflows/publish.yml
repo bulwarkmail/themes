@@ -1,0 +1,54 @@
+name: Publish
+
+# Pushing a tag <theme>@<version>, for example dracula@1.0.0, submits that
+# theme to extensions.bulwarkmail.org. The directory packs it from the tagged
+# commit and a reviewer approves it before it is published. Push tags one at a
+# time: GitHub starts no workflow for more than three in one push.
+on:
+  push:
+    tags: ['*@*']
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish ${{ github.ref_name }}
+    # bolt belongs to rathlinus in the directory, who submits it there.
+    if: ${{ !startsWith(github.ref_name, 'bolt@') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # The directory's trusted publishers for this repository expect this
+    # environment; its deployment rule only lets <theme>@<version> tags in.
+    environment: extensions
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Check the tag
+        id: tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node check-tag.mjs "$TAG"
+
+      - name: Check the tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME points at a commit that is not on main. Merge it first, then tag the commit on main."
+            exit 1
+          fi
+
+      - name: Submit to the extension directory
+        uses: bulwarkmail/publish-extension@758befa73798de113bca1214d49aae1bc03bb10e # v1.0.1
+        with:
+          subpath: ${{ steps.tag.outputs.theme }}
+          ref: ${{ github.ref_name }}
