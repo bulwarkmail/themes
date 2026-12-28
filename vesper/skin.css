@@ -1,0 +1,144 @@
+/* A near-black window with a single warm accent. Weight and space separate the messages. */
+body[data-theme-skin="vesper"] {
+  --mv-canvas: var(--color-sidebar);
+  --mv-search-bg: var(--color-muted);
+  --mv-nav-hover: var(--color-muted);
+  --mv-nav-selected: var(--color-selection);
+  --mv-compose-bg: var(--color-primary);
+  --mv-compose-fg: var(--color-primary-foreground);
+  --mv-row-read: var(--color-background);
+  --mv-row-unread: var(--color-background);
+  --mail-rule: transparent;
+}
+
+body[data-theme-skin="vesper"] [data-field]:not([aria-invalid="true"]) {
+  border-color: var(--color-input);
+}
+
+body[data-theme-skin="vesper"] :is([data-side-pane], div:has(> [data-window-rail])) {
+  background-color: var(--color-sidebar);
+}
+
+body[data-theme-skin="vesper"] div:has(> [data-window-rail]) {
+  border: 0 !important;
+}
+
+body[data-theme-skin="vesper"] [data-folder-row][data-folder-role] svg {
+  color: var(--color-muted-foreground);
+}
+
+body[data-theme-skin="vesper"] [data-folder-row][data-selected="true"] {
+  background-color: var(--color-selection);
+  color: var(--color-selection-foreground);
+  font-weight: 600;
+}
+
+body[data-theme-skin="vesper"] [data-folder-row][data-folder-role][data-selected="true"] svg {
+  color: var(--color-primary);
+}
+
+body[data-theme-skin="vesper"] section:has([data-pane="list"]),
+body[data-theme-skin="vesper"] [data-tour="email-list"] :is([data-menu-row]:not([data-checked]), [role="checkbox"]:has([data-avatar])) {
+  box-shadow: none;
+}
+
+body[data-theme-skin="vesper"] [data-tour="email-list"] :is([data-menu-row], [role="presentation"]:has(> [data-menu-row])) {
+  border-bottom-color: var(--mail-rule);
+}
+
+body[data-theme-skin="vesper"] [data-menu-row][data-unread="true"]:not([data-row-tinted], [aria-current="true"], [data-checked], :hover) {
+  background-color: var(--mv-row-unread);
+}
+
+body[data-theme-skin="vesper"] [data-menu-row][data-unread="false"]:not([data-row-tinted], [aria-current="true"], [data-checked], :hover) {
+  background-color: var(--mv-row-read);
+}
+
+body[data-theme-skin="vesper"] [data-tour="email-list"] [data-menu-row][aria-current="true"]:not([data-row-tinted]) {
+  background-color: var(--color-selection);
+  color: var(--color-selection-foreground);
+}
+
+body[data-theme-skin="vesper"] [data-row-part="replies"] {
+  padding-inline: 3px;
+  background: none;
+  color: var(--color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-theme-skin="vesper"] [data-row-part="date"] {
+  font-weight: 400;
+  color: var(--color-muted-foreground);
+}
+
+body[data-theme-skin="vesper"] [data-avatar]:not(:has(img, svg)) {
+  background-color: var(--color-muted) !important;
+  color: var(--color-foreground) !important;
+}
+
+body[data-theme-skin="vesper"] :is([data-reader-scroll], [data-reader-empty]) {
+  background-color: var(--color-background);
+}
+
+body[data-theme-skin="vesper"] [data-toolbar-group] [data-button="ghost"] > svg {
+  color: inherit;
+}
+
+body[data-theme-skin="vesper"] [data-reader-body]:not([data-reader-light]) [data-reader-plain] a {
+  color: var(--color-primary);
+  text-underline-offset: .15em;
+}
+
+body[data-theme-skin="vesper"] :is([data-sidebar-head], [data-mail-search-bar], [data-viewer-top-toolbar], [data-reader-subject]) {
+  border-bottom: 0;
+}
+
+body[data-theme-skin="vesper"] [data-unread="false"] :is([data-row-part="sender"], [data-row-part="subject"]) {
+  color: var(--color-muted-foreground);
+  font-weight: 400;
+}
+
+body[data-theme-skin="vesper"] [data-unread="true"] [data-row-part="sender"] {
+  font-weight: 600;
+}
+
+body[data-theme-skin="vesper"] [data-row-text="stacked"]:has([data-avatar]) {
+  --density-item-py: 14px;
+}
+
+body[data-theme-skin="vesper"] [data-reader-subject-text] {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+body[data-theme-skin="vesper"] [data-row-part="subject"] {
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+body[data-theme-skin="vesper"] [data-row-part="preview"] {
+  font-size: .8125rem;
+}
+
+body[data-theme-skin="vesper"] [data-row-part="sender"] {
+  letter-spacing: -.01em;
+}
+
+body[data-theme-skin="vesper"] [data-reader-header] {
+  border-color: color-mix(in srgb, var(--color-border) 50%, transparent);
+}
+
+body[data-theme-skin="vesper"] [data-rail-badge] {
+  background-color: var(--color-muted);
+  color: var(--color-foreground);
+}
+
+body[data-theme-skin="vesper"] [data-folder-row] {
+  border-radius: 4px;
+}
+
+body[data-theme-skin="vesper"] [data-tab-line] {
+  background-color: var(--color-primary);
+}
