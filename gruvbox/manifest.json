@@ -3,8 +3,139 @@
   "name": "Gruvbox",
   "version": "1.0.0",
   "author": "Bulwark Mail Community",
-  "description": "Retro groove color scheme with warm earthy tones",
+  "description": "Warm retro parchment and espresso from the Gruvbox Medium palette, in light and dark, with burnt orange accents. Not affiliated with the Gruvbox project.",
   "type": "theme",
   "variants": ["light", "dark"],
-  "minAppVersion": "1.0.0"
+  "license": "AGPL-3.0",
+  "minAppVersion": "1.0.0",
+  "screenshots": [
+    "media/screenshots/1-mail.webp",
+    "media/screenshots/2-mail-dark.webp",
+    "media/screenshots/3-calendar.webp"
+  ],
+
+  "apiVersion": 2,
+  "derive": false,
+  "radii": {
+    "sm": "3px",
+    "md": "4px",
+    "lg": "6px",
+    "xl": "8px"
+  },
+
+  "tokens": {
+    "light": {
+      "border": "#d5c4a1",
+      "input": "#7c6f64",
+      "ring": "#af3a03",
+
+      "background": "#fbf1c7",
+      "foreground": "#3c3836",
+
+      "primary": "#af3a03",
+      "primary-foreground": "#fbf1c7",
+
+      "secondary": "#f2e5bc",
+      "secondary-foreground": "#3c3836",
+
+      "muted": "#ebdbb2",
+      "muted-foreground": "#5d534c",
+
+      "accent": "#e4d4ac",
+      "accent-foreground": "#282828",
+
+      "destructive": "#9d0006",
+      "destructive-foreground": "#fbf1c7",
+
+      "popover": "#f9f5d7",
+      "popover-foreground": "#3c3836",
+
+      "sidebar": "#f2e5bc",
+      "sidebar-foreground": "#3c3836",
+      "sidebar-border": "#d5c4a1",
+      "sidebar-accent": "#e5d5ad",
+      "sidebar-accent-foreground": "#282828",
+
+      "card": "#f9f5d7",
+      "card-foreground": "#3c3836",
+
+      "success": "#3a6d4e",
+      "success-foreground": "#fbf1c7",
+      "warning": "#8f5b00",
+      "warning-foreground": "#fbf1c7",
+      "info": "#076678",
+      "info-foreground": "#fbf1c7",
+
+      "note": "#f3e6b8",
+      "note-foreground": "#3c3836",
+      "note-border": "#c8ad64",
+
+      "selection": "#e6d2aa",
+      "selection-foreground": "#282828",
+      "unread": "#af3a03",
+
+      "chart-1": "#af3a03",
+      "chart-2": "#076678",
+      "chart-3": "#79740e",
+      "chart-4": "#b57614",
+      "chart-5": "#8f3f71"
+    },
+
+    "dark": {
+      "border": "#504945",
+      "input": "#928374",
+      "ring": "#fe8019",
+
+      "background": "#282828",
+      "foreground": "#ebdbb2",
+
+      "primary": "#fe8019",
+      "primary-foreground": "#1d2021",
+
+      "secondary": "#1d2021",
+      "secondary-foreground": "#ebdbb2",
+
+      "muted": "#32302f",
+      "muted-foreground": "#c5b699",
+
+      "accent": "#453f3c",
+      "accent-foreground": "#fbf1c7",
+
+      "destructive": "#fb6350",
+      "destructive-foreground": "#1d2021",
+
+      "popover": "#32302f",
+      "popover-foreground": "#ebdbb2",
+
+      "sidebar": "#1d2021",
+      "sidebar-foreground": "#ebdbb2",
+      "sidebar-border": "#3c3836",
+      "sidebar-accent": "#32302f",
+      "sidebar-accent-foreground": "#fbf1c7",
+
+      "card": "#32302f",
+      "card-foreground": "#ebdbb2",
+
+      "success": "#b8bb26",
+      "success-foreground": "#1d2021",
+      "warning": "#fabd2f",
+      "warning-foreground": "#1d2021",
+      "info": "#83a598",
+      "info-foreground": "#1d2021",
+
+      "note": "#393424",
+      "note-foreground": "#ebdbb2",
+      "note-border": "#7c6a2e",
+
+      "selection": "#4a4035",
+      "selection-foreground": "#fbf1c7",
+      "unread": "#fe8019",
+
+      "chart-1": "#fe8019",
+      "chart-2": "#83a598",
+      "chart-3": "#b8bb26",
+      "chart-4": "#fabd2f",
+      "chart-5": "#d3869b"
+    }
+  }
 }
