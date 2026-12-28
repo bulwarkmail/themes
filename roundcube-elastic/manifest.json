@@ -1,7 +1,7 @@
 {
   "id": "roundcube-elastic",
   "name": "Roundcube Elastic",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Bulwark Mail Community",
   "description": "Looks and arranges the window like Roundcube's Elastic skin: a dark task menu, one header bar with labelled buttons and a compact list. Not affiliated with Roundcube.",
   "type": "theme",

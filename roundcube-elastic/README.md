@@ -8,6 +8,8 @@ comes back once your administrator installs this package.
 ## Colours
 
 The colours and proportions follow Roundcube 1.7's [Elastic skin](https://github.com/roundcube/roundcubemail/tree/release-1.7/skins/elastic) (CC BY-SA 3.0) in both light and dark mode.
+In light mode some of its colours, such as white on bright blue, have less contrast than
+Bulwark's other themes.
 
 ## Install
 
