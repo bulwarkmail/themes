@@ -3,8 +3,139 @@
   "name": "Rosé Pine",
   "version": "1.0.0",
   "author": "Bulwark Mail Community",
-  "description": "Soho vibes with natural, muted colors and rosy accents",
+  "description": "Soft linen Dawn in light mode and deep plum Main in dark mode from the Rosé Pine palette, with rose and pine accents. Not affiliated with Rosé Pine.",
   "type": "theme",
   "variants": ["light", "dark"],
-  "minAppVersion": "1.0.0"
+  "license": "AGPL-3.0",
+  "minAppVersion": "1.0.0",
+  "screenshots": [
+    "media/screenshots/1-mail.webp",
+    "media/screenshots/2-mail-dark.webp",
+    "media/screenshots/3-composer.webp"
+  ],
+
+  "apiVersion": 2,
+  "derive": false,
+  "radii": {
+    "sm": "4px",
+    "md": "6px",
+    "lg": "8px",
+    "xl": "12px"
+  },
+
+  "tokens": {
+    "light": {
+      "border": "#dfdad9",
+      "input": "#868098",
+      "ring": "#9e4456",
+
+      "background": "#faf4ed",
+      "foreground": "#464261",
+
+      "primary": "#9e4456",
+      "primary-foreground": "#fffaf3",
+
+      "secondary": "#f2e9e1",
+      "secondary-foreground": "#464261",
+
+      "muted": "#f4ede8",
+      "muted-foreground": "#605c7a",
+
+      "accent": "#eae1dc",
+      "accent-foreground": "#464261",
+
+      "destructive": "#a33b55",
+      "destructive-foreground": "#fffaf3",
+
+      "popover": "#fffaf3",
+      "popover-foreground": "#464261",
+
+      "sidebar": "#f2e9e1",
+      "sidebar-foreground": "#464261",
+      "sidebar-border": "#dfdad9",
+      "sidebar-accent": "#e8dfd8",
+      "sidebar-accent-foreground": "#464261",
+
+      "card": "#fffaf3",
+      "card-foreground": "#464261",
+
+      "success": "#2c716f",
+      "success-foreground": "#fffaf3",
+      "warning": "#915808",
+      "warning-foreground": "#fffaf3",
+      "info": "#286983",
+      "info-foreground": "#fffaf3",
+
+      "note": "#f7ecd9",
+      "note-foreground": "#464261",
+      "note-border": "#d7b98c",
+
+      "selection": "#ecdfdd",
+      "selection-foreground": "#464261",
+      "unread": "#9e4456",
+
+      "chart-1": "#d7827e",
+      "chart-2": "#286983",
+      "chart-3": "#ea9d34",
+      "chart-4": "#907aa9",
+      "chart-5": "#56949f"
+    },
+
+    "dark": {
+      "border": "#322e47",
+      "input": "#7d7899",
+      "ring": "#ebbcba",
+
+      "background": "#191724",
+      "foreground": "#e0def4",
+
+      "primary": "#ebbcba",
+      "primary-foreground": "#191724",
+
+      "secondary": "#1f1d2e",
+      "secondary-foreground": "#e0def4",
+
+      "muted": "#26233a",
+      "muted-foreground": "#a6a2c2",
+
+      "accent": "#34304a",
+      "accent-foreground": "#e0def4",
+
+      "destructive": "#eb6f92",
+      "destructive-foreground": "#191724",
+
+      "popover": "#26233a",
+      "popover-foreground": "#e0def4",
+
+      "sidebar": "#1f1d2e",
+      "sidebar-foreground": "#e0def4",
+      "sidebar-border": "#2e2a44",
+      "sidebar-accent": "#2c2940",
+      "sidebar-accent-foreground": "#e0def4",
+
+      "card": "#1f1d2e",
+      "card-foreground": "#e0def4",
+
+      "success": "#9ccfd8",
+      "success-foreground": "#191724",
+      "warning": "#f6c177",
+      "warning-foreground": "#191724",
+      "info": "#c4a7e7",
+      "info-foreground": "#191724",
+
+      "note": "#2b2530",
+      "note-foreground": "#e0def4",
+      "note-border": "#6e5a47",
+
+      "selection": "#3c354c",
+      "selection-foreground": "#e0def4",
+      "unread": "#ebbcba",
+
+      "chart-1": "#ebbcba",
+      "chart-2": "#9ccfd8",
+      "chart-3": "#f6c177",
+      "chart-4": "#c4a7e7",
+      "chart-5": "#eb6f92"
+    }
+  }
 }

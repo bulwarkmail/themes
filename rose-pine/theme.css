@@ -1,44 +1,92 @@
-/*
- * Rosé Pine Theme for Bulwark Mail
- * Inspired by https://rosepinetheme.com
- */
-
+/* The colours of manifest.json once more: the directory and Bulwark's oldest versions read them here. */
 :root {
   --color-border: #dfdad9;
-  --color-input: #dfdad9;
-  --color-ring: #d7827e;
+  --color-input: #868098;
+  --color-ring: #9e4456;
   --color-background: #faf4ed;
-  --color-foreground: #575279;
-  --color-primary: #d7827e;
-  --color-primary-foreground: #faf4ed;
+  --color-foreground: #464261;
+  --color-primary: #9e4456;
+  --color-primary-foreground: #fffaf3;
   --color-secondary: #f2e9e1;
-  --color-secondary-foreground: #575279;
-  --color-muted: #f2e9e1;
-  --color-muted-foreground: #9893a5;
-  --color-accent: #d7827e;
-  --color-accent-foreground: #faf4ed;
-  --color-destructive: #b4637a;
-  --color-destructive-foreground: #faf4ed;
-  --color-popover: #faf4ed;
-  --color-popover-foreground: #575279;
+  --color-secondary-foreground: #464261;
+  --color-muted: #f4ede8;
+  --color-muted-foreground: #605c7a;
+  --color-accent: #eae1dc;
+  --color-accent-foreground: #464261;
+  --color-destructive: #a33b55;
+  --color-destructive-foreground: #fffaf3;
+  --color-popover: #fffaf3;
+  --color-popover-foreground: #464261;
+  --color-sidebar: #f2e9e1;
+  --color-sidebar-foreground: #464261;
+  --color-sidebar-border: #dfdad9;
+  --color-sidebar-accent: #e8dfd8;
+  --color-sidebar-accent-foreground: #464261;
+  --color-card: #fffaf3;
+  --color-card-foreground: #464261;
+  --color-success: #2c716f;
+  --color-success-foreground: #fffaf3;
+  --color-warning: #915808;
+  --color-warning-foreground: #fffaf3;
+  --color-info: #286983;
+  --color-info-foreground: #fffaf3;
+  --color-note: #f7ecd9;
+  --color-note-foreground: #464261;
+  --color-note-border: #d7b98c;
+  --color-selection: #ecdfdd;
+  --color-selection-foreground: #464261;
+  --color-unread: #9e4456;
+  --color-chart-1: #d7827e;
+  --color-chart-2: #286983;
+  --color-chart-3: #ea9d34;
+  --color-chart-4: #907aa9;
+  --color-chart-5: #56949f;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
 }
 
 .dark {
-  --color-border: #26233a;
-  --color-input: #26233a;
+  --color-border: #322e47;
+  --color-input: #7d7899;
   --color-ring: #ebbcba;
   --color-background: #191724;
   --color-foreground: #e0def4;
   --color-primary: #ebbcba;
   --color-primary-foreground: #191724;
-  --color-secondary: #26233a;
+  --color-secondary: #1f1d2e;
   --color-secondary-foreground: #e0def4;
   --color-muted: #26233a;
-  --color-muted-foreground: #6e6a86;
-  --color-accent: #26233a;
-  --color-accent-foreground: #ebbcba;
+  --color-muted-foreground: #a6a2c2;
+  --color-accent: #34304a;
+  --color-accent-foreground: #e0def4;
   --color-destructive: #eb6f92;
   --color-destructive-foreground: #191724;
   --color-popover: #26233a;
   --color-popover-foreground: #e0def4;
+  --color-sidebar: #1f1d2e;
+  --color-sidebar-foreground: #e0def4;
+  --color-sidebar-border: #2e2a44;
+  --color-sidebar-accent: #2c2940;
+  --color-sidebar-accent-foreground: #e0def4;
+  --color-card: #1f1d2e;
+  --color-card-foreground: #e0def4;
+  --color-success: #9ccfd8;
+  --color-success-foreground: #191724;
+  --color-warning: #f6c177;
+  --color-warning-foreground: #191724;
+  --color-info: #c4a7e7;
+  --color-info-foreground: #191724;
+  --color-note: #2b2530;
+  --color-note-foreground: #e0def4;
+  --color-note-border: #6e5a47;
+  --color-selection: #3c354c;
+  --color-selection-foreground: #e0def4;
+  --color-unread: #ebbcba;
+  --color-chart-1: #ebbcba;
+  --color-chart-2: #9ccfd8;
+  --color-chart-3: #f6c177;
+  --color-chart-4: #c4a7e7;
+  --color-chart-5: #eb6f92;
 }
