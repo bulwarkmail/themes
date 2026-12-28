@@ -22,3 +22,5 @@ Upload `material.zip` under **Admin → Themes**.
 ## Licence
 
 This theme package is released under AGPL-3.0.
+
+The icon is the Material Design logo, a trademark of Google LLC, drawn by [Simple Icons](https://simpleicons.org).

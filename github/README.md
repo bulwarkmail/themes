@@ -21,3 +21,5 @@ Upload `github.zip` under **Admin → Themes**.
 ## Licence
 
 This theme package is released under AGPL-3.0.
+
+The icon is the GitHub logo, a trademark of GitHub, Inc, drawn by [Simple Icons](https://simpleicons.org).

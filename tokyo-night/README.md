@@ -27,3 +27,5 @@ Upload `tokyo-night.zip` under **Admin → Themes**.
 ## Licence
 
 This theme package is released under AGPL-3.0. The Tokyo Night palettes are published under the MIT licence.
+
+The icon is the Tokyo Night logo, published under the MIT licence at https://github.com/enkia/tokyo-night-vscode-theme.

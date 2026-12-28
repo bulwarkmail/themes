@@ -132,8 +132,8 @@ Themes work by overriding CSS custom properties. Define colors for `:root` (ligh
 
 ## Releasing
 
-A theme in the directory has a banner and screenshots, named in its
-`manifest.json` as `banner` and `screenshots`. The banner is a 1600x900 WebP of
+A theme in the directory has an icon, a banner and screenshots, named in its
+`manifest.json` as `icon`, `banner` and `screenshots`. The banner is a 1600x900 WebP of
 at most 512 KB. Cards show only its middle 12:5, so keep what matters there.
 
 1. Raise `version` in the theme's `manifest.json` and say what changed in its

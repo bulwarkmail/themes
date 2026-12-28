@@ -1,7 +1,7 @@
 {
   "id": "ayu",
   "name": "Ayu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Bulwark Mail Community",
   "description": "Crisp Ayu Light with warm tangerine accents and twilight slate Ayu Mirage with golden amber in dark mode. Not affiliated with Ayu.",
   "type": "theme",
@@ -12,6 +12,7 @@
   "license": "AGPL-3.0",
   "tags": ["appearance"],
   "minAppVersion": "1.0.0",
+  "icon": "media/icon.png",
   "banner": "media/banner.webp",
   "screenshots": [
     "media/screenshots/1-mail.webp",

@@ -28,3 +28,5 @@ Upload `dracula.zip` under **Admin → Themes**.
 ## Licence
 
 This theme package is released under AGPL-3.0. The Dracula and Alucard colour palettes are published by Dracula Theme under the MIT licence.
+
+The icon is the Dracula logo, published under the MIT licence at https://github.com/dracula/visual-studio-code.

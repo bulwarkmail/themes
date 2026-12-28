@@ -22,3 +22,5 @@ Upload `vesper.zip` under **Admin → Themes**.
 ## Licence
 
 This theme package is released under AGPL-3.0.
+
+The icon is the Vesper logo, published under the MIT licence at https://github.com/raunofreiberg/vesper.

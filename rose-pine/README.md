@@ -27,3 +27,5 @@ Upload `rose-pine.zip` under **Admin → Themes**.
 ## Licence
 
 This theme package is released under AGPL-3.0. The Rosé Pine colour palette is published under the MIT licence.
+
+The icon is the Rosé Pine logo, published under the MIT licence at https://github.com/rose-pine/rose-pine-theme.

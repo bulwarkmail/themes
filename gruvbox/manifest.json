@@ -1,7 +1,7 @@
 {
   "id": "gruvbox",
   "name": "Gruvbox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Bulwark Mail Community",
   "description": "Warm retro parchment and espresso from the Gruvbox Medium palette, in light and dark, with burnt orange accents. Not affiliated with the Gruvbox project.",
   "type": "theme",
@@ -9,6 +9,7 @@
   "license": "AGPL-3.0",
   "tags": ["appearance"],
   "minAppVersion": "1.0.0",
+  "icon": "media/icon.png",
   "banner": "media/banner.webp",
   "screenshots": [
     "media/screenshots/1-mail.webp",

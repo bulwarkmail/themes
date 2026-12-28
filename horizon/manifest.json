@@ -1,7 +1,7 @@
 {
   "id": "horizon",
   "name": "Horizon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Bulwark Mail Community",
   "description": "Warm sunset coral on deep dusk plum in dark mode, paired with soft blush-paper Horizon Light. Not affiliated with Horizon Theme.",
   "type": "theme",
@@ -12,6 +12,7 @@
   "license": "AGPL-3.0",
   "tags": ["appearance"],
   "minAppVersion": "1.0.0",
+  "icon": "media/icon.png",
   "banner": "media/banner.webp",
   "screenshots": [
     "media/screenshots/1-mail.webp",

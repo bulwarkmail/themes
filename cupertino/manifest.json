@@ -1,7 +1,7 @@
 {
   "id": "cupertino",
   "name": "Cupertino",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Bulwark Mail Community",
   "description": "A macOS Tahoe Apple Mail-like look and arrangement: floating rounded sidebar with blue mailbox icons, capsule toolbar controls, sender avatars with blue unread dots and rounded blue message selection in light and dark. Not affiliated with Apple.",
   "type": "theme",
@@ -9,6 +9,7 @@
   "license": "AGPL-3.0",
   "tags": ["appearance"],
   "minAppVersion": "1.0.0",
+  "icon": "media/icon.png",
   "banner": "media/banner.webp",
   "screenshots": [
     "media/screenshots/1-mail.webp",

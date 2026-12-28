@@ -13,7 +13,7 @@ else {
   if (manifest.id !== theme) problems.push(`${theme}/manifest.json has the id "${manifest.id}"`);
   if (manifest.version !== version) problems.push(`${theme}/manifest.json has the version ${manifest.version}`);
   if (manifest.type !== "theme") problems.push(`${theme}/manifest.json is not a theme`);
-  for (const file of [manifest.banner, ...(manifest.screenshots ?? [])].filter(Boolean)) {
+  for (const file of [manifest.icon, manifest.banner, ...(manifest.screenshots ?? [])].filter(Boolean)) {
     if (!existsSync(join(theme, file))) problems.push(`${theme}/manifest.json names ${file}, which is not there`);
   }
 }

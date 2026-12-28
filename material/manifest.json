@@ -1,7 +1,7 @@
 {
   "id": "material",
   "name": "Material",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Bulwark Mail Community",
   "description": "Material Design 3 tonal surfaces, stadium pill navigation indicators, rounded containers and calm sapphire accents in light and dark. Not affiliated with Google.",
   "type": "theme",
@@ -12,6 +12,7 @@
   "license": "AGPL-3.0",
   "tags": ["appearance"],
   "minAppVersion": "1.0.0",
+  "icon": "media/icon.png",
   "banner": "media/banner.webp",
   "screenshots": [
     "media/screenshots/1-mail.webp",
