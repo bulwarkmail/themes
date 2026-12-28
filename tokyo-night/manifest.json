@@ -3,8 +3,139 @@
   "name": "Tokyo Night",
   "version": "1.0.0",
   "author": "Bulwark Mail Community",
-  "description": "Clean dark theme inspired by Tokyo city lights at night",
+  "description": "Deep indigo night with crisp sapphire blue accents and a cool daylight variant, built from the Tokyo Night palette. Not affiliated with the Tokyo Night project.",
   "type": "theme",
   "variants": ["light", "dark"],
-  "minAppVersion": "1.0.0"
+  "license": "AGPL-3.0",
+  "minAppVersion": "1.0.0",
+  "screenshots": [
+    "media/screenshots/1-mail.webp",
+    "media/screenshots/2-mail-dark.webp",
+    "media/screenshots/3-calendar.webp"
+  ],
+
+  "apiVersion": 2,
+  "derive": false,
+  "radii": {
+    "sm": "4px",
+    "md": "5px",
+    "lg": "7px",
+    "xl": "10px"
+  },
+
+  "tokens": {
+    "light": {
+      "border": "#cacde0",
+      "input": "#6f789c",
+      "ring": "#34548a",
+
+      "background": "#f2f3f7",
+      "foreground": "#343b58",
+
+      "primary": "#34548a",
+      "primary-foreground": "#ffffff",
+
+      "secondary": "#e1e2e7",
+      "secondary-foreground": "#343b58",
+
+      "muted": "#e6e8ef",
+      "muted-foreground": "#505878",
+
+      "accent": "#dce1f0",
+      "accent-foreground": "#2a304a",
+
+      "destructive": "#b0294a",
+      "destructive-foreground": "#ffffff",
+
+      "popover": "#f8f9fc",
+      "popover-foreground": "#343b58",
+
+      "sidebar": "#e1e2e7",
+      "sidebar-foreground": "#343b58",
+      "sidebar-border": "#c4c8da",
+      "sidebar-accent": "#d5d8e6",
+      "sidebar-accent-foreground": "#2a304a",
+
+      "card": "#f8f9fc",
+      "card-foreground": "#343b58",
+
+      "success": "#485e30",
+      "success-foreground": "#ffffff",
+      "warning": "#8a5a14",
+      "warning-foreground": "#ffffff",
+      "info": "#0f4b6e",
+      "info-foreground": "#ffffff",
+
+      "note": "#f3ecd8",
+      "note-foreground": "#343b58",
+      "note-border": "#d4c08b",
+
+      "selection": "#d2dcf5",
+      "selection-foreground": "#24345c",
+      "unread": "#0f4b6e",
+
+      "chart-1": "#34548a",
+      "chart-2": "#0f4b6e",
+      "chart-3": "#485e30",
+      "chart-4": "#8f5e15",
+      "chart-5": "#5a4a78"
+    },
+
+    "dark": {
+      "border": "#2f3549",
+      "input": "#7982a9",
+      "ring": "#7aa2f7",
+
+      "background": "#1a1b26",
+      "foreground": "#c0caf5",
+
+      "primary": "#7aa2f7",
+      "primary-foreground": "#16161e",
+
+      "secondary": "#16161e",
+      "secondary-foreground": "#c0caf5",
+
+      "muted": "#24283b",
+      "muted-foreground": "#9ca7d4",
+
+      "accent": "#2f354f",
+      "accent-foreground": "#dce3ff",
+
+      "destructive": "#f7768e",
+      "destructive-foreground": "#16161e",
+
+      "popover": "#24283b",
+      "popover-foreground": "#c0caf5",
+
+      "sidebar": "#16161e",
+      "sidebar-foreground": "#c0caf5",
+      "sidebar-border": "#292e42",
+      "sidebar-accent": "#24283b",
+      "sidebar-accent-foreground": "#c0caf5",
+
+      "card": "#1f2335",
+      "card-foreground": "#c0caf5",
+
+      "success": "#9ece6a",
+      "success-foreground": "#16161e",
+      "warning": "#e0af68",
+      "warning-foreground": "#16161e",
+      "info": "#7dcfff",
+      "info-foreground": "#16161e",
+
+      "note": "#292622",
+      "note-foreground": "#c0caf5",
+      "note-border": "#6e5a36",
+
+      "selection": "#283457",
+      "selection-foreground": "#dce3ff",
+      "unread": "#7dcfff",
+
+      "chart-1": "#7aa2f7",
+      "chart-2": "#7dcfff",
+      "chart-3": "#9ece6a",
+      "chart-4": "#e0af68",
+      "chart-5": "#bb9af7"
+    }
+  }
 }

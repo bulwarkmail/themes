@@ -1,44 +1,92 @@
-/*
- * Tokyo Night Theme for Bulwark Mail
- * Inspired by https://github.com/enkia/tokyo-night-vscode-theme
- */
-
+/* The colours of manifest.json once more: the directory and Bulwark's oldest versions read them here. */
 :root {
-  --color-border: #d5d6db;
-  --color-input: #d5d6db;
+  --color-border: #cacde0;
+  --color-input: #6f789c;
   --color-ring: #34548a;
-  --color-background: #d5d6db;
+  --color-background: #f2f3f7;
   --color-foreground: #343b58;
   --color-primary: #34548a;
-  --color-primary-foreground: #d5d6db;
-  --color-secondary: #c4c5cb;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e1e2e7;
   --color-secondary-foreground: #343b58;
-  --color-muted: #cbccd1;
-  --color-muted-foreground: #6a6e7a;
-  --color-accent: #34548a;
-  --color-accent-foreground: #d5d6db;
-  --color-destructive: #8c4351;
-  --color-destructive-foreground: #d5d6db;
-  --color-popover: #d5d6db;
+  --color-muted: #e6e8ef;
+  --color-muted-foreground: #505878;
+  --color-accent: #dce1f0;
+  --color-accent-foreground: #2a304a;
+  --color-destructive: #b0294a;
+  --color-destructive-foreground: #ffffff;
+  --color-popover: #f8f9fc;
   --color-popover-foreground: #343b58;
+  --color-sidebar: #e1e2e7;
+  --color-sidebar-foreground: #343b58;
+  --color-sidebar-border: #c4c8da;
+  --color-sidebar-accent: #d5d8e6;
+  --color-sidebar-accent-foreground: #2a304a;
+  --color-card: #f8f9fc;
+  --color-card-foreground: #343b58;
+  --color-success: #485e30;
+  --color-success-foreground: #ffffff;
+  --color-warning: #8a5a14;
+  --color-warning-foreground: #ffffff;
+  --color-info: #0f4b6e;
+  --color-info-foreground: #ffffff;
+  --color-note: #f3ecd8;
+  --color-note-foreground: #343b58;
+  --color-note-border: #d4c08b;
+  --color-selection: #d2dcf5;
+  --color-selection-foreground: #24345c;
+  --color-unread: #0f4b6e;
+  --color-chart-1: #34548a;
+  --color-chart-2: #0f4b6e;
+  --color-chart-3: #485e30;
+  --color-chart-4: #8f5e15;
+  --color-chart-5: #5a4a78;
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --radius-xl: 10px;
 }
 
 .dark {
-  --color-border: #292e42;
-  --color-input: #292e42;
+  --color-border: #2f3549;
+  --color-input: #7982a9;
   --color-ring: #7aa2f7;
   --color-background: #1a1b26;
-  --color-foreground: #a9b1d6;
+  --color-foreground: #c0caf5;
   --color-primary: #7aa2f7;
-  --color-primary-foreground: #1a1b26;
-  --color-secondary: #24283b;
-  --color-secondary-foreground: #a9b1d6;
+  --color-primary-foreground: #16161e;
+  --color-secondary: #16161e;
+  --color-secondary-foreground: #c0caf5;
   --color-muted: #24283b;
-  --color-muted-foreground: #565f89;
-  --color-accent: #292e42;
-  --color-accent-foreground: #7aa2f7;
+  --color-muted-foreground: #9ca7d4;
+  --color-accent: #2f354f;
+  --color-accent-foreground: #dce3ff;
   --color-destructive: #f7768e;
-  --color-destructive-foreground: #1a1b26;
+  --color-destructive-foreground: #16161e;
   --color-popover: #24283b;
-  --color-popover-foreground: #a9b1d6;
+  --color-popover-foreground: #c0caf5;
+  --color-sidebar: #16161e;
+  --color-sidebar-foreground: #c0caf5;
+  --color-sidebar-border: #292e42;
+  --color-sidebar-accent: #24283b;
+  --color-sidebar-accent-foreground: #c0caf5;
+  --color-card: #1f2335;
+  --color-card-foreground: #c0caf5;
+  --color-success: #9ece6a;
+  --color-success-foreground: #16161e;
+  --color-warning: #e0af68;
+  --color-warning-foreground: #16161e;
+  --color-info: #7dcfff;
+  --color-info-foreground: #16161e;
+  --color-note: #292622;
+  --color-note-foreground: #c0caf5;
+  --color-note-border: #6e5a36;
+  --color-selection: #283457;
+  --color-selection-foreground: #dce3ff;
+  --color-unread: #7dcfff;
+  --color-chart-1: #7aa2f7;
+  --color-chart-2: #7dcfff;
+  --color-chart-3: #9ece6a;
+  --color-chart-4: #e0af68;
+  --color-chart-5: #bb9af7;
 }
