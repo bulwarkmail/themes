@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.3 (2026-12-28)
+
+Nothing changes in Bulwark. The extension directory shows the banner again and
+lists Bolt under Appearance.
+
 ## 2.0.2 (2026-12-28)
 
 Nothing changes in Bulwark. The extension directory now shows Bolt with a
