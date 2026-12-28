@@ -7,6 +7,7 @@
   "type": "theme",
   "variants": ["light", "dark"],
   "license": "AGPL-3.0",
+  "tags": ["appearance"],
   "minAppVersion": "1.0.0",
   "banner": "media/banner.webp",
   "screenshots": ["media/screenshots/1-mail.webp", "media/screenshots/2-mail-dark.webp"],

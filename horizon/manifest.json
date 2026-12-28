@@ -10,6 +10,7 @@
     "dark"
   ],
   "license": "AGPL-3.0",
+  "tags": ["appearance"],
   "minAppVersion": "1.0.0",
   "banner": "media/banner.webp",
   "screenshots": [
