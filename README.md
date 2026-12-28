@@ -134,10 +134,23 @@ Themes work by overriding CSS custom properties. Define colors for `:root` (ligh
 
 | Theme                       | Variants    | Description                                              |
 | --------------------------- | ----------- | -------------------------------------------------------- |
-| [Dracula](dracula/)         | Light, Dark | Famous vampire-inspired palette                          |
-| [Gruvbox](gruvbox/)         | Light, Dark | Retro groove color scheme                                |
-| [Tokyo Night](tokyo-night/) | Light, Dark | Clean dark Tokyo-inspired palette                        |
-| [Rosé Pine](rose-pine/)     | Light, Dark | Soho vibes with natural, muted colors                    |
+| [Dracula](dracula/)         | Light, Dark | Dracula Classic and Alucard palette                      |
+| [Gruvbox](gruvbox/)         | Light, Dark | Retro groove warm palette (Medium light and dark)        |
+| [Rosé Pine](rose-pine/)     | Light, Dark | Natural muted palette (Dawn and Main)                    |
+| [Tokyo Night](tokyo-night/) | Light, Dark | Crisp indigo Tokyo Night palette (Day and Night)         |
+| [Everforest](everforest/)   | Light, Dark | Calm forest greens on warm parchment and slate           |
+| [Cupertino](cupertino/)     | Light, Dark | Looks like macOS Tahoe Apple Mail (not affiliated)       |
+| [Material](material/)       | Light, Dark | Material Design 3 tonal surfaces and rounded pills       |
+| [Kanagawa](kanagawa/)       | Light, Dark | Japanese woodblock ink and paper (Wave and Lotus)        |
+| [One Dark](one-dark/)       | Light, Dark | Atom One Dark and One Light palette                      |
+| [GitHub](github/)           | Light, Dark | GitHub Primer light and dark palette                     |
+| [Ayu](ayu/)                 | Light, Dark | Clean sunlit Ayu Light and soft Mirage dark              |
+| [Monokai](monokai/)         | Light, Dark | Classic Monokai dark with a warm light companion         |
+| [Flexoki](flexoki/)         | Light, Dark | Inky paper and dark tones inspired by print              |
+| [Palenight](palenight/)     | Light, Dark | Soft twilight purple-slate dark and crisp light          |
+| [Poimandres](poimandres/)   | Light, Dark | Minimal dark indigo with mint accents                    |
+| [Vesper](vesper/)           | Light, Dark | High-contrast obsidian with muted amber accents          |
+| [Horizon](horizon/)         | Light, Dark | Warm dusk dark with coral accents and soft light         |
 | [Bolt](bolt/)               | Light, Dark | Looks like the Thunderbird desktop app (v2)              |
 
 ### Built-in themes (included with Bulwark Mail)
