@@ -174,6 +174,7 @@ Bolt is the exception: its owner submits it in the directory.
 | [Poimandres](poimandres/)   | Light, Dark | Minimal dark indigo with mint accents                    |
 | [Vesper](vesper/)           | Light, Dark | High-contrast obsidian with muted amber accents          |
 | [Horizon](horizon/)         | Light, Dark | Warm dusk dark with coral accents and soft light         |
+| [Slate](slate/)             | Light, Dark | Cool greys, rounded panes on a darker frame, by l4kr     |
 | [Bolt](bolt/)               | Light, Dark | Looks like the Thunderbird desktop app (v2)              |
 
 ### Built-in themes (included with Bulwark Mail)
