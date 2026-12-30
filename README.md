@@ -178,7 +178,6 @@ Bolt is the exception: its owner submits it in the directory.
 | [Catppuccin](catppuccin/)   | Light, Dark | Soft pastels (Latte and Mocha)                           |
 | [Solarized](solarized/)     | Light, Dark | Warm paper and deep teal                                 |
 | [Roundcube Elastic](roundcube-elastic/) | Light, Dark | Looks and arranges the window like Roundcube's Elastic skin |
-| [Slate](slate/)             | Light, Dark | Cool greys, rounded panes on a darker frame, by l4kr     |
 | [Bolt](bolt/)               | Light, Dark | Looks like the Thunderbird desktop app (v2)              |
 
 ### Built-in themes (included with Bulwark Mail)
