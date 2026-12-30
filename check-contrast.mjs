@@ -1,7 +1,7 @@
 // Checks WCAG 2.1 contrast and manifest/theme.css parity for themes in this repo.
 // Usage: node check-contrast.mjs [theme-id ...]
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 
 function parseHex(color) {
   const s = color.trim();
@@ -185,32 +185,91 @@ let totalFailures = 0;
 for (const dir of dirs) {
   const manifestPath = join(dir, "manifest.json");
   const cssPath = join(dir, "theme.css");
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const issues = [];
+  if (!existsSync(manifestPath)) {
+    console.log(`FAIL  ${dir} (1)\n  - manifest.json: missing`);
+    totalFailures += 1;
+    continue;
+  }
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  } catch (err) {
+    console.log(`FAIL  ${dir} (1)\n  - manifest.json: invalid JSON (${err.message})`);
+    totalFailures += 1;
+    continue;
+  }
   const css = existsSync(cssPath) ? readFileSync(cssPath, "utf8") : "";
   const cssLight = parseCssBlock(css, ":root");
   const cssDark = parseCssBlock(css, ".dark");
-  const issues = [];
 
+  const themeRoot = resolve(dir);
+  const checkInside = (label, rel) => {
+    if (typeof rel !== "string" || !rel) {
+      issues.push(`${label} must be a non-empty path`);
+      return null;
+    }
+    const p = resolve(themeRoot, rel);
+    const r = relative(themeRoot, p);
+    if (r === "" || r.startsWith("..") || isAbsolute(r)) {
+      issues.push(`${label} leaves theme folder: ${rel}`);
+      return null;
+    }
+    return p;
+  };
+
+  if (manifest.id !== dir) issues.push(`manifest.json: id "${manifest.id}" does not match folder "${dir}"`);
+  if (manifest.type !== "theme") issues.push(`manifest.json: type must be "theme"`);
   if (!manifest.license) issues.push("manifest.json: missing license");
   if (!manifest.minAppVersion) issues.push("manifest.json: missing minAppVersion");
+  if ((manifest.apiVersion !== 2 || !manifest.tokens) && !existsSync(cssPath)) {
+    issues.push("theme.css: missing");
+  }
 
-  if (manifest.screenshots) {
-    let totalBytes = 0;
-    for (const rel of manifest.screenshots) {
-      const p = join(dir, rel);
-      if (!existsSync(p)) {
-        issues.push(`screenshot missing: ${rel}`);
-      } else {
-        const size = statSync(p).size;
-        totalBytes += size;
-        if (size > 512 * 1024) issues.push(`screenshot exceeds 512 KB: ${rel} (${Math.round(size / 1024)} KB)`);
+  for (const [field, limitBytes] of [
+    ["icon", 256 * 1024],
+    ["banner", 512 * 1024],
+    ["preview", 512 * 1024],
+  ]) {
+    if (manifest[field] !== undefined && manifest[field] !== null && manifest[field] !== "") {
+      const p = checkInside(field, manifest[field]);
+      if (p) {
+        if (!existsSync(p)) {
+          issues.push(`${field} missing: ${manifest[field]}`);
+        } else {
+          const size = statSync(p).size;
+          if (size > limitBytes) {
+            issues.push(`${field} exceeds ${Math.round(limitBytes / 1024)} KB: ${manifest[field]} (${Math.round(size / 1024)} KB)`);
+          }
+        }
       }
     }
-    if (totalBytes > 2 * 1024 * 1024) issues.push(`screenshots total exceeds 2 MB (${Math.round(totalBytes / 1024)} KB)`);
+  }
+
+  if (manifest.screenshots !== undefined) {
+    if (!Array.isArray(manifest.screenshots)) {
+      issues.push("manifest.json: screenshots must be an array");
+    } else {
+      let totalBytes = 0;
+      for (const rel of manifest.screenshots) {
+        const p = checkInside("screenshot", rel);
+        if (!p) continue;
+        if (!existsSync(p)) {
+          issues.push(`screenshot missing: ${rel}`);
+        } else {
+          const size = statSync(p).size;
+          totalBytes += size;
+          if (size > 512 * 1024) issues.push(`screenshot exceeds 512 KB: ${rel} (${Math.round(size / 1024)} KB)`);
+        }
+      }
+      if (totalBytes > 2 * 1024 * 1024) issues.push(`screenshots total exceeds 2 MB (${Math.round(totalBytes / 1024)} KB)`);
+    }
   }
 
   for (const mode of manifest.variants ?? []) {
-    const manifestTokens = manifest.tokens?.[mode];
+    const modeTokens = manifest.tokens?.[mode];
+    const commonTokens = manifest.tokens?.common;
+    const manifestTokens = modeTokens || commonTokens ? { ...(commonTokens ?? {}), ...(modeTokens ?? {}) } : undefined;
     const cssTokens = mode === "light" ? cssLight : cssDark;
     const tokens = manifestTokens ?? cssTokens;
 
