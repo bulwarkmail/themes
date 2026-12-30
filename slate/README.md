@@ -13,7 +13,9 @@ Made by [l4kr](https://github.com/l4kr), first proposed for the webmail itself i
   width layout only the colours and the rows change.
 - Rows are apart by space instead of lines, with the sender in the text colour
   and the subject a step quieter once a message is read.
-- Field borders are darker than in the first proposal, so that they reach 3:1.
+- Folders and the gaps between sections follow the density setting.
+- The text is set in Hanken Grotesk, which Bulwark already carries. A font picked in
+  the accessibility settings still wins.
 
 ## Install
 
