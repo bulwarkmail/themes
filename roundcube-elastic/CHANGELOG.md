@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-30)
+
+Nothing changes in Bulwark. The banner in the extension directory shows the theme in light above and in dark below.
+
 ## 1.1.0 (2026-12-28)
 
 Looks much closer to Roundcube 1.7. Filled icons, the composer over the whole area, Settings below the apps and the captioned list header need a Bulwark newer than 1.26.1; older versions leave them out.
